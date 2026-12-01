@@ -10,7 +10,12 @@ class Transportador : public Maquina {
 
 public:
     explicit Transportador(Orientacao orientacao = Orientacao::Este) noexcept;
+    Transportador(const Transportador& outro);
+    Transportador& operator=(Transportador outro);
+    void swap(Transportador& outro) noexcept;
     ~Transportador() noexcept override;
+
+    Maquina* duplicar() const override;
 
     char getSimbolo() const noexcept override;
     std::string getDescricao() const override;

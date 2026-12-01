@@ -10,6 +10,8 @@ public:
     Cratera() noexcept = default;
     ~Cratera() noexcept override = default;
 
+    Terreno* duplicar() const override { return new Cratera(*this); }
+
     std::string getDescricao() const override;
 };
 

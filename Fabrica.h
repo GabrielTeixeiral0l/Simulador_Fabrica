@@ -24,9 +24,10 @@ class Fabrica {
 
 public:
     Fabrica() noexcept;
-    ~Fabrica();
-    Fabrica(const Fabrica&) = delete;
-    Fabrica& operator=(const Fabrica&) = delete;
+    Fabrica(const Fabrica& outro);
+    Fabrica& operator=(Fabrica outro);
+    void swap(Fabrica& outro) noexcept;
+    ~Fabrica() noexcept;
 
     bool gerarAleatoria(int numeroLinhas, int numeroColunas);
     bool carregarFicheiro(const std::string& nomeFicheiro);

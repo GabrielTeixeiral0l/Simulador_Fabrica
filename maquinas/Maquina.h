@@ -20,6 +20,7 @@ public:
     virtual char getSimbolo() const noexcept = 0;
     virtual std::string getDescricao() const = 0;
     virtual void operar(Fabrica& fabrica, int linha, int coluna) = 0;
+    virtual Maquina* duplicar() const = 0;
     virtual bool aceitaItem(Item* item);
 
     void rodar() noexcept;

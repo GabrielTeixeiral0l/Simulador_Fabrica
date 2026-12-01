@@ -4,6 +4,7 @@
 #include "terreno/Deposito.h"
 #include "FerramentasAuxiliares.h"
 #include <fstream>
+#include <utility>
 
 using std::string;
 
@@ -11,7 +12,38 @@ Fabrica::Fabrica() noexcept
     : linhas(0), colunas(0), creditos(Settings::fabrica_creditos_iniciais), instante(1) {
 }
 
-Fabrica::~Fabrica() {
+Fabrica::Fabrica(const Fabrica& outro)
+    : linhas(outro.linhas), colunas(outro.colunas), creditos(outro.creditos), instante(outro.instante) {
+    try {
+        for (int l = 0; l < linhas; ++l) {
+            for (int c = 0; c < colunas; ++c) {
+                grelha[l][c] = (outro.grelha[l][c] != nullptr) ? outro.grelha[l][c]->duplicar() : nullptr;
+            }
+        }
+    } catch (...) {
+        libertarMatrizTerreno(grelha);
+        throw;
+    }
+}
+
+void Fabrica::swap(Fabrica& outro) noexcept {
+    std::swap(linhas, outro.linhas);
+    std::swap(colunas, outro.colunas);
+    std::swap(creditos, outro.creditos);
+    std::swap(instante, outro.instante);
+    for (int l = 0; l < Settings::fabrica_max_linhas; ++l) {
+        for (int c = 0; c < Settings::fabrica_max_colunas; ++c) {
+            std::swap(grelha[l][c], outro.grelha[l][c]);
+        }
+    }
+}
+
+Fabrica& Fabrica::operator=(Fabrica outro) {
+    swap(outro);
+    return *this;
+}
+
+Fabrica::~Fabrica() noexcept {
     libertarMatrizTerreno(grelha);
 }
 

@@ -11,7 +11,12 @@ class Perfuradora : public Maquina {
 
 public:
     explicit Perfuradora(Orientacao orientacao = Orientacao::Norte) noexcept;
+    Perfuradora(const Perfuradora& outro);
+    Perfuradora& operator=(Perfuradora outro);
+    void swap(Perfuradora& outro) noexcept;
     ~Perfuradora() noexcept override;
+
+    Maquina* duplicar() const override;
 
     char getSimbolo() const noexcept override;
     std::string getDescricao() const override;

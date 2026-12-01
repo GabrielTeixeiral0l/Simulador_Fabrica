@@ -1,12 +1,45 @@
 #include "Armazem.h"
 #include <sstream>
+#include <utility>
 
 using std::string;
 
 Armazem::Armazem() noexcept
     : itens(nullptr), quantidade(0) {}
 
-Armazem::~Armazem() {
+Armazem::Armazem(const Armazem& outro)
+    : itens(nullptr), quantidade(0) {
+    if (outro.quantidade <= 0 || outro.itens == nullptr) {
+        return;
+    }
+
+    itens = new Item*[outro.quantidade]();
+    try {
+        for (int i = 0; i < outro.quantidade; ++i) {
+            itens[i] = (outro.itens[i] != nullptr) ? outro.itens[i]->duplicar() : nullptr;
+            ++quantidade;
+        }
+    } catch (...) {
+        libertarItens();
+        throw;
+    }
+}
+
+Armazem::~Armazem() noexcept {
+    libertarItens();
+}
+
+void Armazem::swap(Armazem& outro) noexcept {
+    std::swap(itens, outro.itens);
+    std::swap(quantidade, outro.quantidade);
+}
+
+Armazem& Armazem::operator=(Armazem outro) {
+    swap(outro);
+    return *this;
+}
+
+void Armazem::libertarItens() noexcept {
     if (itens != nullptr) {
         for (int i = 0; i < quantidade; ++i) {
             delete itens[i];

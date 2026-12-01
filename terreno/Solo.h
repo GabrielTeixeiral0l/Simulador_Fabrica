@@ -10,6 +10,8 @@ public:
     Solo() noexcept = default;
     ~Solo() noexcept override = default;
 
+    Terreno* duplicar() const override { return new Solo(*this); }
+
     std::string getDescricao() const override;
     bool podeConstruir() const noexcept override;
     bool isSolo() const noexcept override;

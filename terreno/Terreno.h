@@ -10,9 +10,11 @@ class Terreno {
 
 public:
     Terreno() noexcept;
+    Terreno(const Terreno& outro);
     virtual ~Terreno() noexcept;
-    Terreno(const Terreno&) = delete;
     Terreno& operator=(const Terreno&) = delete;
+
+    virtual Terreno* duplicar() const = 0;
 
     char getSimbolo() const noexcept;
     virtual std::string getDescricao() const = 0;

@@ -3,6 +3,9 @@
 Terreno::Terreno() noexcept
     : maquina(nullptr) {}
 
+Terreno::Terreno(const Terreno& outro)
+    : maquina((outro.maquina != nullptr) ? outro.maquina->duplicar() : nullptr) {}
+
 Terreno::~Terreno() noexcept {
     delete maquina;
     maquina = nullptr;

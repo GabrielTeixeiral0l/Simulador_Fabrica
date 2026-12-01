@@ -14,6 +14,8 @@ public:
     Deposito(char simbolo, const std::string& nome, int quantidade);
     ~Deposito() noexcept override;
 
+    Terreno* duplicar() const override { return new Deposito(*this); }
+
     std::string getDescricao() const override;
     bool podeConstruir() const noexcept override;
     int getQuantidade() const noexcept override;

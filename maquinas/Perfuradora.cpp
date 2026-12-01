@@ -7,13 +7,36 @@
 #include "../itens/SilicioBruto.h"
 #include "../itens/Gelo.h"
 
+#include <utility>
+
 using std::string;
 
 Perfuradora::Perfuradora(Orientacao orientacao) noexcept
     : Maquina(Settings::perfuradora_custo, orientacao), itemArmazenado(nullptr), instantesPassados(0) {}
 
+Perfuradora::Perfuradora(const Perfuradora& outro)
+    : Maquina(outro),
+      itemArmazenado((outro.itemArmazenado != nullptr) ? outro.itemArmazenado->duplicar() : nullptr),
+      instantesPassados(outro.instantesPassados) {}
+
+void Perfuradora::swap(Perfuradora& outro) noexcept {
+    std::swap(itemArmazenado, outro.itemArmazenado);
+    std::swap(instantesPassados, outro.instantesPassados);
+}
+
+Perfuradora& Perfuradora::operator=(Perfuradora outro) {
+    Maquina::operator=(outro);
+    swap(outro);
+    return *this;
+}
+
 Perfuradora::~Perfuradora() noexcept {
     delete itemArmazenado;
+    itemArmazenado = nullptr;
+}
+
+Maquina* Perfuradora::duplicar() const {
+    return new Perfuradora(*this);
 }
 
 char Perfuradora::getSimbolo() const noexcept {

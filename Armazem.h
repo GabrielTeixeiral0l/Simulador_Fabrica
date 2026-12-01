@@ -10,9 +10,10 @@ class Armazem {
 
 public:
     Armazem() noexcept;
-    ~Armazem();
-    Armazem(const Armazem&) = delete;
-    Armazem& operator=(const Armazem&) = delete;
+    ~Armazem() noexcept;
+    Armazem(const Armazem& outro);
+    Armazem& operator=(Armazem outro);
+    void swap(Armazem& outro) noexcept;
 
     void libertarItens() noexcept;
     bool adicionarItem(Item* item);
