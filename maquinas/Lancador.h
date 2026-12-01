@@ -3,15 +3,24 @@
 
 #include "Maquina.h"
 
+class Item;
+
 class Lancador : public Maquina {
+    Item* itemArmazenado;
+    int instantesRecarga;
+
 public:
     explicit Lancador(Orientacao orientacao = Orientacao::Norte) noexcept;
-    ~Lancador() noexcept override = default;
+    Lancador(const Lancador& outro);
+    Lancador& operator=(Lancador outro);
+    void swap(Lancador& outro) noexcept;
+    ~Lancador() noexcept override;
 
     Maquina* duplicar() const override { return new Lancador(*this); }
 
     char getSimbolo() const noexcept override;
     std::string getDescricao() const override;
+    bool aceitaItem(Item* item) override;
     void operar(Fabrica& fabrica, int linha, int coluna) override;
 };
 

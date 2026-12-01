@@ -3,15 +3,27 @@
 
 #include "Maquina.h"
 
+class Item;
+
 class Oficina : public Maquina {
+    int placasFerro;
+    int silicioPuro;
+    int agua;
+    int instantesPassados;
+    Item* kitPronto;
+
 public:
     explicit Oficina(Orientacao orientacao = Orientacao::Este) noexcept;
-    ~Oficina() noexcept override = default;
+    Oficina(const Oficina& outro);
+    Oficina& operator=(Oficina outro);
+    void swap(Oficina& outro) noexcept;
+    ~Oficina() noexcept override;
 
     Maquina* duplicar() const override { return new Oficina(*this); }
 
     char getSimbolo() const noexcept override;
     std::string getDescricao() const override;
+    bool aceitaItem(Item* item) override;
     void operar(Fabrica& fabrica, int linha, int coluna) override;
 };
 
