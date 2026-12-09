@@ -2,7 +2,9 @@
 #define SIMULADOR_FABRICA_H
 
 #include <string>
+#include <vector>
 #include "Settings.h"
+#include "Engenheiro.h"
 #include "terreno/Terreno.h"
 #include "maquinas/Maquina.h"
 
@@ -12,6 +14,12 @@ class Fabrica {
     int creditos;
     int instante;
     Terreno* grelha[Settings::fabrica_max_linhas][Settings::fabrica_max_colunas]{};
+    std::vector<Engenheiro> engenheiros;
+    int proximoIdEngenheiro;
+
+    Maquina* encontrarMaquinaPorId(int id) noexcept;
+    void desassociarEngenheiro(Engenheiro& eng) noexcept;
+    void verificarFalenciaEngenheiros() noexcept;
 
     static void libertarMatrizTerreno(Terreno* matriz[Settings::fabrica_max_linhas][Settings::fabrica_max_colunas]) noexcept;
     void limparGrelha();
@@ -35,6 +43,11 @@ public:
     bool comprarMaquina(const std::string& tipoMaquina, const std::string& coordenadas, char orientacao = 'c');
     bool venderMaquina(const std::string& coordenadas);
     bool rodarMaquina(const std::string& coordenadas, char orientacao);
+    bool melhorarMaquina(const std::string& coordenadas, std::string& mensagem);
+
+    bool contratarEngenheiro(const std::string& nome, int& idCriado);
+    bool atribuirEngenheiro(int idEngenheiro, const std::string& coordenadas, std::string& mensagem);
+    bool despedirEngenheiro(int idEngenheiro);
 
     void avancarInstante(int numeroInstantes = 1);
 
@@ -50,6 +63,7 @@ public:
     int getCreditos() const noexcept;
     int getInstante() const noexcept;
     int getNumMaquinas() const noexcept;
+    int getNumEngenheiros() const noexcept;
     const Terreno* getTerreno(int linha, int coluna) const noexcept;
     Terreno* getTerreno(int linha, int coluna) noexcept;
 };

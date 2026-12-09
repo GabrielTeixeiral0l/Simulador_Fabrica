@@ -8,6 +8,7 @@ class Item;
 class Lancador : public Maquina {
     Item* itemArmazenado;
     int instantesRecarga;
+    int probPerda;
 
 public:
     explicit Lancador(Orientacao orientacao = Orientacao::Norte) noexcept;
@@ -22,6 +23,10 @@ public:
     std::string getDescricao() const override;
     bool aceitaItem(Item* item) override;
     void operar(Fabrica& fabrica, int linha, int coluna) override;
+
+    bool podeMelhorar() const noexcept override;
+    int getCustoMelhoria() const noexcept override;
+    void aplicarMelhoria() noexcept override;
 };
 
 #endif // SIMULADOR_LANCADOR_H

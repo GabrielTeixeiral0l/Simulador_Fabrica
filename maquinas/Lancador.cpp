@@ -11,16 +11,19 @@ using std::string;
 Lancador::Lancador(Orientacao orientacao) noexcept
     : Maquina(Settings::lancador_custo, orientacao),
       itemArmazenado(nullptr),
-      instantesRecarga(0) {}
+      instantesRecarga(0),
+      probPerda(Settings::lancador_prob_perda) {}
 
 Lancador::Lancador(const Lancador& outro)
     : Maquina(outro),
       itemArmazenado((outro.itemArmazenado != nullptr) ? outro.itemArmazenado->duplicar() : nullptr),
-      instantesRecarga(outro.instantesRecarga) {}
+      instantesRecarga(outro.instantesRecarga),
+      probPerda(outro.probPerda) {}
 
 void Lancador::swap(Lancador& outro) noexcept {
     std::swap(itemArmazenado, outro.itemArmazenado);
     std::swap(instantesRecarga, outro.instantesRecarga);
+    std::swap(probPerda, outro.probPerda);
 }
 
 Lancador& Lancador::operator=(Lancador outro) {
@@ -55,16 +58,29 @@ bool Lancador::aceitaItem(Item* item) {
 }
 
 void Lancador::operar(Fabrica& fabrica, int, int) {
-    if (instantesRecarga < Settings::lancador_recarga) {
+    const int recargaEfetiva = getDuracaoEfetiva(Settings::lancador_recarga);
+    if (instantesRecarga < recargaEfetiva) {
         ++instantesRecarga;
     }
 
-    if (itemArmazenado != nullptr && instantesRecarga >= Settings::lancador_recarga) {
-        if (!FerramentasAuxiliares::probabilidadeOcorre(Settings::lancador_prob_perda)) {
+    if (itemArmazenado != nullptr && instantesRecarga >= recargaEfetiva) {
+        if (!FerramentasAuxiliares::probabilidadeOcorre(probPerda)) {
             fabrica.adicionarCreditos(itemArmazenado->getValor());
         }
         delete itemArmazenado;
         itemArmazenado = nullptr;
         instantesRecarga = 0;
     }
+}
+
+bool Lancador::podeMelhorar() const noexcept {
+    return probPerda > 0;
+}
+
+int Lancador::getCustoMelhoria() const noexcept {
+    return Settings::lancador_melhoria_custo;
+}
+
+void Lancador::aplicarMelhoria() noexcept {
+    probPerda = std::max(0, probPerda - Settings::lancador_melhoria_reducao_prob);
 }

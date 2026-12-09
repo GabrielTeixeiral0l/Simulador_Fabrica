@@ -26,8 +26,13 @@ string ComandoContrata::getAjuda() const {
            "  Exemplo: contrata joaquim";
 }
 
-string ComandoContrata::executar(Fabrica&, Simulador&) {
-    return ""; // TODO
+string ComandoContrata::executar(Fabrica& fabrica, Simulador&) {
+    int idCriado = 0;
+    if (!fabrica.contratarEngenheiro(nome, idCriado)) {
+        return "Nao foi possivel contratar '" + nome + "' (creditos insuficientes; custo: " +
+               std::to_string(Settings::engenheiro_custo_contratacao) + ").";
+    }
+    return "Engenheiro '" + nome + "' contratado com ID #" + std::to_string(idCriado) + ".";
 }
 
 Comando* ComandoContrata::criarDeStream(std::istringstream& iss) {

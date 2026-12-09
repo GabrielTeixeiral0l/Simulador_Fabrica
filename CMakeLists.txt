@@ -16,6 +16,8 @@ add_executable(simulador
         Fabrica.cpp
         Armazem.h
         Armazem.cpp
+        Engenheiro.h
+        Engenheiro.cpp
 
         itens/Item.h
         itens/Item.cpp

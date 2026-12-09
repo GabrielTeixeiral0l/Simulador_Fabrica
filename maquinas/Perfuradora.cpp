@@ -12,16 +12,21 @@
 using std::string;
 
 Perfuradora::Perfuradora(Orientacao orientacao) noexcept
-    : Maquina(Settings::perfuradora_custo, orientacao), itemArmazenado(nullptr), instantesPassados(0) {}
+    : Maquina(Settings::perfuradora_custo, orientacao),
+      itemArmazenado(nullptr),
+      instantesPassados(0),
+      probPerda(Settings::perfuradora_prob_perda) {}
 
 Perfuradora::Perfuradora(const Perfuradora& outro)
     : Maquina(outro),
       itemArmazenado((outro.itemArmazenado != nullptr) ? outro.itemArmazenado->duplicar() : nullptr),
-      instantesPassados(outro.instantesPassados) {}
+      instantesPassados(outro.instantesPassados),
+      probPerda(outro.probPerda) {}
 
 void Perfuradora::swap(Perfuradora& outro) noexcept {
     std::swap(itemArmazenado, outro.itemArmazenado);
     std::swap(instantesPassados, outro.instantesPassados);
+    std::swap(probPerda, outro.probPerda);
 }
 
 Perfuradora& Perfuradora::operator=(Perfuradora outro) {
@@ -61,7 +66,7 @@ void Perfuradora::operar(Fabrica& fabrica, int linha, int coluna) {
     }
 
     ++instantesPassados;
-    if (instantesPassados < Settings::perfuradora_periodo) {
+    if (instantesPassados < getDuracaoEfetiva(Settings::perfuradora_periodo)) {
         return;
     }
     instantesPassados = 0;
@@ -76,11 +81,23 @@ void Perfuradora::operar(Fabrica& fabrica, int linha, int coluna) {
         return;
     }
 
-    if (FerramentasAuxiliares::probabilidadeOcorre(Settings::perfuradora_prob_perda)) {
+    if (FerramentasAuxiliares::probabilidadeOcorre(probPerda)) {
         delete novoItem;
         return;
     }
 
     itemArmazenado = novoItem;
     tentarEnviarItem(fabrica, linha, coluna, itemArmazenado);
+}
+
+bool Perfuradora::podeMelhorar() const noexcept {
+    return probPerda > 0;
+}
+
+int Perfuradora::getCustoMelhoria() const noexcept {
+    return Settings::perfuradora_melhoria_custo;
+}
+
+void Perfuradora::aplicarMelhoria() noexcept {
+    probPerda = std::max(0, probPerda - Settings::perfuradora_melhoria_reducao_prob);
 }

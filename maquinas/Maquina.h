@@ -12,9 +12,12 @@ class Maquina {
     int id;
     Orientacao orientacao;
     int custo;
+    int numEngenheiros;
 
 public:
     explicit Maquina(int custo, Orientacao orientacao = Orientacao::Norte) noexcept;
+    Maquina(const Maquina& outro) noexcept;
+    Maquina& operator=(const Maquina& outro) noexcept;
     virtual ~Maquina() noexcept;
 
     virtual char getSimbolo() const noexcept = 0;
@@ -31,6 +34,16 @@ public:
 
     int getId() const noexcept;
     int getCusto() const noexcept;
+
+    void adicionarEngenheiro() noexcept;
+    void removerEngenheiro() noexcept;
+    void zerarEngenheiros() noexcept;
+    int getNumEngenheiros() const noexcept;
+    int getDuracaoEfetiva(int duracaoBase) const noexcept;
+
+    virtual bool podeMelhorar() const noexcept;
+    virtual int getCustoMelhoria() const noexcept;
+    virtual void aplicarMelhoria() noexcept;
 
     static Orientacao charParaOrientacao(char c) noexcept;
     static Maquina* criar(const std::string& tipo, Orientacao orientacao = Orientacao::Este);

@@ -7,16 +7,63 @@
 #include "Lancador.h"
 
 #include "../Fabrica.h"
+#include "../Settings.h"
 #include "../terreno/Terreno.h"
+#include <algorithm>
 
 using std::string;
 
 int Maquina::proximoId = 1;
 
 Maquina::Maquina(int custo, Orientacao orientacao) noexcept
-    : id(proximoId++), orientacao(orientacao), custo(custo) {}
+    : id(proximoId++), orientacao(orientacao), custo(custo), numEngenheiros(0) {}
+
+Maquina::Maquina(const Maquina& outro) noexcept
+    : id(outro.id), orientacao(outro.orientacao), custo(outro.custo), numEngenheiros(0) {}
+
+Maquina& Maquina::operator=(const Maquina& outro) noexcept {
+    if (this != &outro) {
+        id = outro.id;
+        orientacao = outro.orientacao;
+        custo = outro.custo;
+    }
+    return *this;
+}
 
 Maquina::~Maquina() noexcept = default;
+
+void Maquina::adicionarEngenheiro() noexcept {
+    ++numEngenheiros;
+}
+
+void Maquina::removerEngenheiro() noexcept {
+    if (numEngenheiros > 0) {
+        --numEngenheiros;
+    }
+}
+
+void Maquina::zerarEngenheiros() noexcept {
+    numEngenheiros = 0;
+}
+
+int Maquina::getNumEngenheiros() const noexcept {
+    return numEngenheiros;
+}
+
+int Maquina::getDuracaoEfetiva(int duracaoBase) const noexcept {
+    int reduzida = duracaoBase - numEngenheiros * Settings::engenheiro_reducao_duracao;
+    return std::max(Settings::maquina_duracao_minima, reduzida);
+}
+
+bool Maquina::podeMelhorar() const noexcept {
+    return false;
+}
+
+int Maquina::getCustoMelhoria() const noexcept {
+    return 0;
+}
+
+void Maquina::aplicarMelhoria() noexcept {}
 
 void Maquina::rodar() noexcept {
     orientacao.rodar();

@@ -10,6 +10,7 @@ class Oficina : public Maquina {
     int silicioPuro;
     int agua;
     int instantesPassados;
+    int melhorias;
     Item* kitPronto;
 
 public:
@@ -25,6 +26,10 @@ public:
     std::string getDescricao() const override;
     bool aceitaItem(Item* item) override;
     void operar(Fabrica& fabrica, int linha, int coluna) override;
+
+    bool podeMelhorar() const noexcept override;
+    int getCustoMelhoria() const noexcept override;
+    void aplicarMelhoria() noexcept override;
 };
 
 #endif // SIMULADOR_OFICINA_H

@@ -26,8 +26,11 @@ string ComandoAtribui::getAjuda() const {
            "  Exemplo: atribui 2 hr";
 }
 
-string ComandoAtribui::executar(Fabrica&, Simulador&) {
-    return ""; // TODO
+string ComandoAtribui::executar(Fabrica& fabrica, Simulador&) {
+    const int id = FerramentasAuxiliares::converterInteiro(idEngenheiro);
+    string mensagem;
+    fabrica.atribuirEngenheiro(id, coordenada, mensagem);
+    return mensagem;
 }
 
 Comando* ComandoAtribui::criarDeStream(std::istringstream& iss) {

@@ -24,8 +24,12 @@ string ComandoDespede::getAjuda() const {
            "  Exemplo: despede 2";
 }
 
-string ComandoDespede::executar(Fabrica&, Simulador&) {
-    return ""; // TODO
+string ComandoDespede::executar(Fabrica& fabrica, Simulador&) {
+    const int id = FerramentasAuxiliares::converterInteiro(idEngenheiro);
+    if (!fabrica.despedirEngenheiro(id)) {
+        return "Engenheiro #" + idEngenheiro + " nao encontrado.";
+    }
+    return "Engenheiro #" + idEngenheiro + " despedido.";
 }
 
 Comando* ComandoDespede::criarDeStream(std::istringstream& iss) {

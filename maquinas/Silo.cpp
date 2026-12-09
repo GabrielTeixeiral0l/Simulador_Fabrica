@@ -6,7 +6,7 @@
 using std::string;
 
 Silo::Silo(Orientacao orientacao) noexcept
-    : Maquina(Settings::silo_custo, orientacao) {}
+    : Maquina(Settings::silo_custo, orientacao), probPerda(Settings::silo_prob_perda) {}
 
 Silo::~Silo() noexcept = default;
 
@@ -23,7 +23,7 @@ bool Silo::aceitaItem(Item* item) {
 }
 
 void Silo::operar(Fabrica& fabrica, int linha, int coluna) {
-    if (armazenamento.getQuantidadeTotal() > 0 && FerramentasAuxiliares::probabilidadeOcorre(Settings::silo_prob_perda)) {
+    if (armazenamento.getQuantidadeTotal() > 0 && FerramentasAuxiliares::probabilidadeOcorre(probPerda)) {
         armazenamento.descartarItemMaisAntigo();
     }
 
@@ -45,4 +45,16 @@ void Silo::operar(Fabrica& fabrica, int linha, int coluna) {
         Item* transferido = nullptr;
         armazenamento.removerItemMaisAntigo(transferido);
     }
+}
+
+bool Silo::podeMelhorar() const noexcept {
+    return probPerda > 0;
+}
+
+int Silo::getCustoMelhoria() const noexcept {
+    return Settings::silo_melhoria_custo;
+}
+
+void Silo::aplicarMelhoria() noexcept {
+    probPerda = std::max(0, probPerda - Settings::silo_melhoria_reducao_prob);
 }

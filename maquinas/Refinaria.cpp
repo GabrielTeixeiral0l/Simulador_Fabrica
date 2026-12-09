@@ -81,7 +81,7 @@ void Refinaria::operar(Fabrica& fabrica, int linha, int coluna) {
     }
 
     ++instantesPassados;
-    if (instantesPassados >= Settings::refinaria_duracao) {
+    if (instantesPassados >= getDuracaoEfetiva(Settings::refinaria_duracao)) {
         const string nome = itemEntrada->getNome();
         if (nome == "Minerio de Ferro") {
             itemSaida = new PlacaFerro();

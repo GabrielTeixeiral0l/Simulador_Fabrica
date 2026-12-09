@@ -9,11 +9,19 @@
 using std::string;
 
 Fabrica::Fabrica() noexcept
-    : linhas(0), colunas(0), creditos(Settings::fabrica_creditos_iniciais), instante(1) {
+    : linhas(0), colunas(0), creditos(Settings::fabrica_creditos_iniciais), instante(1), proximoIdEngenheiro(1) {
 }
 
 Fabrica::Fabrica(const Fabrica& outro)
-    : linhas(outro.linhas), colunas(outro.colunas), creditos(outro.creditos), instante(outro.instante) {
+    : linhas(outro.linhas),
+      colunas(outro.colunas),
+      creditos(outro.creditos),
+      instante(outro.instante),
+      engenheiros(outro.engenheiros),
+      proximoIdEngenheiro(outro.proximoIdEngenheiro) {
+    for (auto& eng : engenheiros) {
+        eng.setMaquinaId(-1);
+    }
     try {
         for (int l = 0; l < linhas; ++l) {
             for (int c = 0; c < colunas; ++c) {
@@ -31,6 +39,8 @@ void Fabrica::swap(Fabrica& outro) noexcept {
     std::swap(colunas, outro.colunas);
     std::swap(creditos, outro.creditos);
     std::swap(instante, outro.instante);
+    std::swap(engenheiros, outro.engenheiros);
+    std::swap(proximoIdEngenheiro, outro.proximoIdEngenheiro);
     for (int l = 0; l < Settings::fabrica_max_linhas; ++l) {
         for (int c = 0; c < Settings::fabrica_max_colunas; ++c) {
             std::swap(grelha[l][c], outro.grelha[l][c]);
@@ -229,6 +239,13 @@ bool Fabrica::venderMaquina(const string& coord) {
         return false;
     }
 
+    const int idMaquina = maquina->getId();
+    for (auto& eng : engenheiros) {
+        if (eng.getMaquinaId() == idMaquina) {
+            eng.setMaquinaId(-1);
+        }
+    }
+
     creditos += (maquina->getCusto() * Settings::maquina_percentagem_venda) / 100;
     delete maquina;
     return true;
@@ -266,6 +283,9 @@ void Fabrica::avancarInstante(int numInstantes) {
                 }
             }
         }
+
+        creditos -= static_cast<int>(engenheiros.size()) * Settings::engenheiro_salario;
+        verificarFalenciaEngenheiros();
     }
 }
 
@@ -355,4 +375,120 @@ string Fabrica::getInfoMaquinas() const {
         }
     }
     return resultado.empty() ? "Nenhuma maquina na fabrica" : resultado;
+}
+
+Maquina* Fabrica::encontrarMaquinaPorId(int id) noexcept {
+    if (id < 0) {
+        return nullptr;
+    }
+    for (int l = 0; l < linhas; ++l) {
+        for (int c = 0; c < colunas; ++c) {
+            if (grelha[l][c] != nullptr) {
+                Maquina* m = grelha[l][c]->getMaquina();
+                if (m != nullptr && m->getId() == id) {
+                    return m;
+                }
+            }
+        }
+    }
+    return nullptr;
+}
+
+void Fabrica::desassociarEngenheiro(Engenheiro& eng) noexcept {
+    if (!eng.estaLivre()) {
+        Maquina* antiga = encontrarMaquinaPorId(eng.getMaquinaId());
+        if (antiga != nullptr) {
+            antiga->removerEngenheiro();
+        }
+        eng.setMaquinaId(-1);
+    }
+}
+
+void Fabrica::verificarFalenciaEngenheiros() noexcept {
+    if (creditos > 0 || engenheiros.empty()) {
+        return;
+    }
+    engenheiros.clear();
+    for (int l = 0; l < linhas; ++l) {
+        for (int c = 0; c < colunas; ++c) {
+            if (grelha[l][c] != nullptr && grelha[l][c]->getMaquina() != nullptr) {
+                grelha[l][c]->getMaquina()->zerarEngenheiros();
+            }
+        }
+    }
+}
+
+bool Fabrica::contratarEngenheiro(const string& nome, int& idCriado) {
+    if (nome.empty() || creditos < Settings::engenheiro_custo_contratacao) {
+        return false;
+    }
+    creditos -= Settings::engenheiro_custo_contratacao;
+    idCriado = proximoIdEngenheiro++;
+    engenheiros.emplace_back(idCriado, nome);
+    verificarFalenciaEngenheiros();
+    return true;
+}
+
+bool Fabrica::atribuirEngenheiro(int idEngenheiro, const string& coord, string& mensagem) {
+    Terreno* terreno = obterTerrenoPorCoord(coord);
+    Maquina* destino = (terreno != nullptr) ? terreno->getMaquina() : nullptr;
+    if (destino == nullptr) {
+        mensagem = "Posicao invalida ou sem maquina em '" + coord + "'.";
+        return false;
+    }
+
+    for (auto& eng : engenheiros) {
+        if (eng.getId() == idEngenheiro) {
+            desassociarEngenheiro(eng);
+            eng.setMaquinaId(destino->getId());
+            destino->adicionarEngenheiro();
+            mensagem = "Engenheiro #" + std::to_string(idEngenheiro) + " (" + eng.getNome() +
+                       ") atribuido a maquina em '" + coord + "'.";
+            return true;
+        }
+    }
+
+    mensagem = "Engenheiro #" + std::to_string(idEngenheiro) + " nao encontrado.";
+    return false;
+}
+
+bool Fabrica::despedirEngenheiro(int idEngenheiro) {
+    for (auto it = engenheiros.begin(); it != engenheiros.end(); ++it) {
+        if (it->getId() == idEngenheiro) {
+            desassociarEngenheiro(*it);
+            engenheiros.erase(it);
+            return true;
+        }
+    }
+    return false;
+}
+
+bool Fabrica::melhorarMaquina(const string& coord, string& mensagem) {
+    Terreno* terreno = obterTerrenoPorCoord(coord);
+    Maquina* maquina = (terreno != nullptr) ? terreno->getMaquina() : nullptr;
+    if (maquina == nullptr) {
+        mensagem = "Posicao invalida ou sem maquina em '" + coord + "'.";
+        return false;
+    }
+
+    if (!maquina->podeMelhorar()) {
+        mensagem = "Maquina em '" + coord + "' nao pode ser melhorada (ou ja atingiu o maximo).";
+        return false;
+    }
+
+    const int custo = maquina->getCustoMelhoria();
+    if (creditos < custo) {
+        mensagem = "Creditos insuficientes para melhorar (custo: " + std::to_string(custo) + ").";
+        return false;
+    }
+
+    creditos -= custo;
+    maquina->aplicarMelhoria();
+    verificarFalenciaEngenheiros();
+    mensagem = "Maquina em '" + coord + "' melhorada por " + std::to_string(custo) + " creditos.";
+    return true;
+}
+
+int Fabrica::getNumEngenheiros() const noexcept {
+    return static_cast<int>(engenheiros.size());
 }

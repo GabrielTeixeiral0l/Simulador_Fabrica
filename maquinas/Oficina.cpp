@@ -14,6 +14,7 @@ Oficina::Oficina(Orientacao orientacao) noexcept
       silicioPuro(0),
       agua(0),
       instantesPassados(0),
+      melhorias(0),
       kitPronto(nullptr) {}
 
 Oficina::Oficina(const Oficina& outro)
@@ -22,6 +23,7 @@ Oficina::Oficina(const Oficina& outro)
       silicioPuro(outro.silicioPuro),
       agua(outro.agua),
       instantesPassados(outro.instantesPassados),
+      melhorias(outro.melhorias),
       kitPronto((outro.kitPronto != nullptr) ? outro.kitPronto->duplicar() : nullptr) {}
 
 void Oficina::swap(Oficina& outro) noexcept {
@@ -29,6 +31,7 @@ void Oficina::swap(Oficina& outro) noexcept {
     std::swap(silicioPuro, outro.silicioPuro);
     std::swap(agua, outro.agua);
     std::swap(instantesPassados, outro.instantesPassados);
+    std::swap(melhorias, outro.melhorias);
     std::swap(kitPronto, outro.kitPronto);
 }
 
@@ -92,12 +95,27 @@ void Oficina::operar(Fabrica& fabrica, int linha, int coluna) {
     }
 
     ++instantesPassados;
-    if (instantesPassados >= Settings::oficina_duracao) {
+    const int duracaoBase = Settings::oficina_duracao - melhorias * Settings::oficina_melhoria_reducao_duracao;
+    if (instantesPassados >= getDuracaoEfetiva(duracaoBase)) {
         placasFerro -= Settings::oficina_receita_placas_ferro;
         silicioPuro -= Settings::oficina_receita_silicio_puro;
         agua -= Settings::oficina_receita_agua;
         instantesPassados = 0;
         kitPronto = new KitHabitat();
         tentarEnviarItem(fabrica, linha, coluna, kitPronto);
+    }
+}
+
+bool Oficina::podeMelhorar() const noexcept {
+    return melhorias < Settings::oficina_melhoria_max;
+}
+
+int Oficina::getCustoMelhoria() const noexcept {
+    return Settings::oficina_melhoria_custo;
+}
+
+void Oficina::aplicarMelhoria() noexcept {
+    if (podeMelhorar()) {
+        ++melhorias;
     }
 }

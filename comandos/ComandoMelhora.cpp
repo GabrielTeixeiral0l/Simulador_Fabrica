@@ -24,8 +24,10 @@ string ComandoMelhora::getAjuda() const {
            "  Exemplo: melhora hi";
 }
 
-string ComandoMelhora::executar(Fabrica&, Simulador&) {
-    return ""; // TODO
+string ComandoMelhora::executar(Fabrica& fabrica, Simulador&) {
+    string mensagem;
+    fabrica.melhorarMaquina(coordenada, mensagem);
+    return mensagem;
 }
 
 Comando* ComandoMelhora::criarDeStream(std::istringstream& iss) {

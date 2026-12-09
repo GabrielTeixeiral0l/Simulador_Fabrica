@@ -64,7 +64,7 @@ void Simulador::desenharPainel(int colunaPainel) {
     ecra.escrever(1, colunaTexto, "Instante: " + std::to_string(fabrica.getInstante()));
     ecra.escrever(2, colunaTexto, "Creditos: " + std::to_string(fabrica.getCreditos()));
     ecra.escrever(3, colunaTexto, "Maquinas: " + std::to_string(fabrica.getNumMaquinas()));
-    ecra.escrever(4, colunaTexto, "Engenheiros: 0");
+    ecra.escrever(4, colunaTexto, "Engenheiros: " + std::to_string(fabrica.getNumEngenheiros()));
     ecra.escrever(6, colunaTexto, "No ultimo instante:");
     ecra.escrever(7, colunaTexto, ultimaMensagem, larguraUtil);
 }
