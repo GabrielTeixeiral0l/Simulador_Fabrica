@@ -24,7 +24,7 @@ Oficina::Oficina(const Oficina& outro)
       agua(outro.agua),
       instantesPassados(outro.instantesPassados),
       melhorias(outro.melhorias),
-      kitPronto((outro.kitPronto != nullptr) ? outro.kitPronto->duplicar() : nullptr) {}
+      kitPronto(Maquina::clonarItem(outro.kitPronto)) {}
 
 void Oficina::swap(Oficina& outro) noexcept {
     std::swap(placasFerro, outro.placasFerro);
@@ -42,8 +42,7 @@ Oficina& Oficina::operator=(Oficina outro) {
 }
 
 Oficina::~Oficina() noexcept {
-    delete kitPronto;
-    kitPronto = nullptr;
+    Maquina::libertarItem(kitPronto);
 }
 
 char Oficina::getSimbolo() const noexcept {

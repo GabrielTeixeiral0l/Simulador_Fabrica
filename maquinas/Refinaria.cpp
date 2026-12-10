@@ -18,8 +18,8 @@ Refinaria::Refinaria(Orientacao orientacao) noexcept
 
 Refinaria::Refinaria(const Refinaria& outro)
     : Maquina(outro),
-      itemEntrada((outro.itemEntrada != nullptr) ? outro.itemEntrada->duplicar() : nullptr),
-      itemSaida((outro.itemSaida != nullptr) ? outro.itemSaida->duplicar() : nullptr),
+      itemEntrada(Maquina::clonarItem(outro.itemEntrada)),
+      itemSaida(Maquina::clonarItem(outro.itemSaida)),
       instantesPassados(outro.instantesPassados) {}
 
 void Refinaria::swap(Refinaria& outro) noexcept {
@@ -35,10 +35,8 @@ Refinaria& Refinaria::operator=(Refinaria outro) {
 }
 
 Refinaria::~Refinaria() noexcept {
-    delete itemEntrada;
-    itemEntrada = nullptr;
-    delete itemSaida;
-    itemSaida = nullptr;
+    Maquina::libertarItem(itemEntrada);
+    Maquina::libertarItem(itemSaida);
 }
 
 char Refinaria::getSimbolo() const noexcept {

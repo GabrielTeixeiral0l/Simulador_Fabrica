@@ -12,7 +12,7 @@ Transportador::Transportador(Orientacao orientacao) noexcept
 
 Transportador::Transportador(const Transportador& outro)
     : Maquina(outro),
-      itemArmazenado((outro.itemArmazenado != nullptr) ? outro.itemArmazenado->duplicar() : nullptr) {}
+      itemArmazenado(Maquina::clonarItem(outro.itemArmazenado)) {}
 
 void Transportador::swap(Transportador& outro) noexcept {
     std::swap(itemArmazenado, outro.itemArmazenado);
@@ -25,8 +25,7 @@ Transportador& Transportador::operator=(Transportador outro) {
 }
 
 Transportador::~Transportador() noexcept {
-    delete itemArmazenado;
-    itemArmazenado = nullptr;
+    Maquina::libertarItem(itemArmazenado);
 }
 
 Maquina* Transportador::duplicar() const {

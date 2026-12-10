@@ -16,7 +16,7 @@ Lancador::Lancador(Orientacao orientacao) noexcept
 
 Lancador::Lancador(const Lancador& outro)
     : Maquina(outro),
-      itemArmazenado((outro.itemArmazenado != nullptr) ? outro.itemArmazenado->duplicar() : nullptr),
+      itemArmazenado(Maquina::clonarItem(outro.itemArmazenado)),
       instantesRecarga(outro.instantesRecarga),
       probPerda(outro.probPerda) {}
 
@@ -33,8 +33,7 @@ Lancador& Lancador::operator=(Lancador outro) {
 }
 
 Lancador::~Lancador() noexcept {
-    delete itemArmazenado;
-    itemArmazenado = nullptr;
+    Maquina::libertarItem(itemArmazenado);
 }
 
 char Lancador::getSimbolo() const noexcept {

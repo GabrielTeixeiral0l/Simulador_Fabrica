@@ -19,7 +19,7 @@ Perfuradora::Perfuradora(Orientacao orientacao) noexcept
 
 Perfuradora::Perfuradora(const Perfuradora& outro)
     : Maquina(outro),
-      itemArmazenado((outro.itemArmazenado != nullptr) ? outro.itemArmazenado->duplicar() : nullptr),
+      itemArmazenado(Maquina::clonarItem(outro.itemArmazenado)),
       instantesPassados(outro.instantesPassados),
       probPerda(outro.probPerda) {}
 
@@ -36,8 +36,7 @@ Perfuradora& Perfuradora::operator=(Perfuradora outro) {
 }
 
 Perfuradora::~Perfuradora() noexcept {
-    delete itemArmazenado;
-    itemArmazenado = nullptr;
+    Maquina::libertarItem(itemArmazenado);
 }
 
 Maquina* Perfuradora::duplicar() const {

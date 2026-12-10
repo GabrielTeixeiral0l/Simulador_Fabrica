@@ -19,6 +19,7 @@ public:
     std::string getDescricao() const override;
     bool podeConstruir() const noexcept override;
     int getQuantidade() const noexcept override;
+    bool esgotado() const noexcept override;
     bool extrair(int quantidadeExtrair = 1) noexcept override;
     std::string getNome() const;
 

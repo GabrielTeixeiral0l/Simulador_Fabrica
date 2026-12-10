@@ -1,6 +1,7 @@
 #ifndef SIMULADOR_FABRICA_H
 #define SIMULADOR_FABRICA_H
 
+#include <functional>
 #include <string>
 #include <vector>
 #include "Settings.h"
@@ -37,6 +38,26 @@ class Fabrica {
     void criarDepositos(int numeroDepositos, const std::string& nome, char simbolo);
     static bool parseCoordenadas(const std::string& coordenadas, int& linha, int& coluna) noexcept;
     Terreno* obterTerrenoPorCoord(const std::string& coordenadas) noexcept;
+    template <typename Func>
+    void paraCadaCelula(Func&& fn) {
+        for (int l = 0; l < linhas; ++l) {
+            for (int c = 0; c < colunas; ++c) {
+                if (grelha[l][c] != nullptr) {
+                    fn(l, c, grelha[l][c]);
+                }
+            }
+        }
+    }
+    template <typename Func>
+    void paraCadaCelula(Func&& fn) const {
+        for (int l = 0; l < linhas; ++l) {
+            for (int c = 0; c < colunas; ++c) {
+                if (grelha[l][c] != nullptr) {
+                    fn(l, c, grelha[l][c]);
+                }
+            }
+        }
+    }
 
 public:
     Fabrica() noexcept;

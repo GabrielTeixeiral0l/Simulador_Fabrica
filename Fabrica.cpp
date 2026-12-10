@@ -318,10 +318,10 @@ void Fabrica::avancarInstante(int numInstantes) {
                     ++maquinasBloqueadas;
                 }
 
-                Deposito* dep = dynamic_cast<Deposito*>(grelha[linha][coluna]);
-                if (dep != nullptr && dep->getQuantidade() <= 0) {
-                    Maquina* mAtual = dep->removerMaquina();
-                    delete dep;
+                if (grelha[linha][coluna]->esgotado()) {
+                    Terreno* antigo = grelha[linha][coluna];
+                    Maquina* mAtual = antigo->removerMaquina();
+                    delete antigo;
                     Solo* novoSolo = new Solo();
                     if (mAtual != nullptr) {
                         novoSolo->colocarMaquina(mAtual);
@@ -414,13 +414,11 @@ int Fabrica::getInstante() const noexcept { return instante; }
 
 int Fabrica::getNumMaquinas() const noexcept {
     int numMaquinas = 0;
-    for (int linha = 0; linha < linhas; ++linha) {
-        for (int coluna = 0; coluna < colunas; ++coluna) {
-            if (grelha[linha][coluna] != nullptr && grelha[linha][coluna]->getMaquina() != nullptr) {
-                ++numMaquinas;
-            }
+    paraCadaCelula([&](int, int, const Terreno* t) {
+        if (t->getMaquina() != nullptr) {
+            ++numMaquinas;
         }
-    }
+    });
     return numMaquinas;
 }
 
@@ -463,17 +461,16 @@ Maquina* Fabrica::encontrarMaquinaPorId(int id) noexcept {
     if (id < 0) {
         return nullptr;
     }
-    for (int l = 0; l < linhas; ++l) {
-        for (int c = 0; c < colunas; ++c) {
-            if (grelha[l][c] != nullptr) {
-                Maquina* m = grelha[l][c]->getMaquina();
-                if (m != nullptr && m->getId() == id) {
-                    return m;
-                }
+    Maquina* encontrada = nullptr;
+    paraCadaCelula([&](int, int, Terreno* t) {
+        if (encontrada == nullptr) {
+            Maquina* m = t->getMaquina();
+            if (m != nullptr && m->getId() == id) {
+                encontrada = m;
             }
         }
-    }
-    return nullptr;
+    });
+    return encontrada;
 }
 
 void Fabrica::desassociarEngenheiro(Engenheiro& eng) noexcept {
@@ -491,13 +488,11 @@ void Fabrica::verificarFalenciaEngenheiros() noexcept {
         return;
     }
     engenheiros.clear();
-    for (int l = 0; l < linhas; ++l) {
-        for (int c = 0; c < colunas; ++c) {
-            if (grelha[l][c] != nullptr && grelha[l][c]->getMaquina() != nullptr) {
-                grelha[l][c]->getMaquina()->zerarEngenheiros();
-            }
+    paraCadaCelula([](int, int, Terreno* t) {
+        if (t->getMaquina() != nullptr) {
+            t->getMaquina()->zerarEngenheiros();
         }
-    }
+    });
 }
 
 bool Fabrica::contratarEngenheiro(const string& nome, int& idCriado) {

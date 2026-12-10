@@ -9,6 +9,7 @@
 #include "../Fabrica.h"
 #include "../Settings.h"
 #include "../terreno/Terreno.h"
+#include "../itens/Item.h"
 #include <algorithm>
 
 using std::string;
@@ -26,8 +27,19 @@ Maquina& Maquina::operator=(const Maquina& outro) noexcept {
         id = outro.id;
         orientacao = outro.orientacao;
         custo = outro.custo;
+        numEngenheiros = outro.numEngenheiros;
+        atuouNoInstante = outro.atuouNoInstante;
     }
     return *this;
+}
+
+Item* Maquina::clonarItem(const Item* item) {
+    return (item != nullptr) ? item->duplicar() : nullptr;
+}
+
+void Maquina::libertarItem(Item*& item) noexcept {
+    delete item;
+    item = nullptr;
 }
 
 Maquina::~Maquina() noexcept = default;

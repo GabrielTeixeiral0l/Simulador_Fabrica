@@ -57,6 +57,10 @@ bool Terreno::isSolo() const noexcept {
     return false;
 }
 
+bool Terreno::esgotado() const noexcept {
+    return false;
+}
+
 
 Item* Terreno::extrairItem() {
     return nullptr;

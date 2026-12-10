@@ -31,6 +31,10 @@ int Deposito::getQuantidade() const noexcept {
     return quantidade;
 }
 
+bool Deposito::esgotado() const noexcept {
+    return quantidade <= 0;
+}
+
 bool Deposito::extrair(int quantidadeExtrair) noexcept {
     if (quantidadeExtrair <= 0 || quantidade < quantidadeExtrair) {
         return false;
