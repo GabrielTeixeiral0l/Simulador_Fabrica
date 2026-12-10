@@ -62,7 +62,7 @@ bool Refinaria::aceitaItem(Item* item) {
         return false;
     }
     const string nome = item->getNome();
-    if (nome != "Minerio de Ferro" && nome != "Gelo" && nome != "Silicio Bruto") {
+    if (nome != "minerio_ferro" && nome != "gelo" && nome != "silicio_bruto") {
         return false;
     }
     itemEntrada = item;
@@ -83,16 +83,15 @@ void Refinaria::operar(Fabrica& fabrica, int linha, int coluna) {
     ++instantesPassados;
     if (instantesPassados >= getDuracaoEfetiva(Settings::refinaria_duracao)) {
         const string nome = itemEntrada->getNome();
-        if (nome == "Minerio de Ferro") {
+        if (nome == "minerio_ferro") {
             itemSaida = new PlacaFerro();
-        } else if (nome == "Gelo") {
+        } else if (nome == "gelo") {
             itemSaida = new Agua();
-        } else if (nome == "Silicio Bruto") {
+        } else if (nome == "silicio_bruto") {
             itemSaida = new SilicioPuro();
         }
         delete itemEntrada;
         itemEntrada = nullptr;
         instantesPassados = 0;
-        tentarEnviarItem(fabrica, linha, coluna, itemSaida);
     }
 }

@@ -68,11 +68,11 @@ bool Oficina::aceitaItem(Item* item) {
     }
 
     const string nome = item->getNome();
-    if (nome == "Placa de Ferro" && placasFerro < Settings::oficina_receita_placas_ferro) {
+    if (nome == "placa_ferro" && placasFerro < Settings::oficina_receita_placas_ferro) {
         ++placasFerro;
-    } else if (nome == "Silicio Puro" && silicioPuro < Settings::oficina_receita_silicio_puro) {
+    } else if (nome == "silicio_puro" && silicioPuro < Settings::oficina_receita_silicio_puro) {
         ++silicioPuro;
-    } else if (nome == "Agua" && agua < Settings::oficina_receita_agua) {
+    } else if (nome == "agua" && agua < Settings::oficina_receita_agua) {
         ++agua;
     } else {
         return false;
@@ -102,7 +102,6 @@ void Oficina::operar(Fabrica& fabrica, int linha, int coluna) {
         agua -= Settings::oficina_receita_agua;
         instantesPassados = 0;
         kitPronto = new KitHabitat();
-        tentarEnviarItem(fabrica, linha, coluna, kitPronto);
     }
 }
 

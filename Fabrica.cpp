@@ -540,13 +540,13 @@ int Fabrica::getNumEngenheiros() const noexcept {
 
 void Fabrica::registarEnvioTerra(const string& nomeItem, int valorCreditos) {
     adicionarCreditos(valorCreditos);
-    if (nomeItem == "Minerio de ferro") ++enviadosMinerioFerro;
-    else if (nomeItem == "Silicio bruto") ++enviadosSilicioBruto;
-    else if (nomeItem == "Gelo") ++enviadosGelo;
-    else if (nomeItem == "Placa de ferro") ++enviadosPlacaFerro;
-    else if (nomeItem == "Silicio puro") ++enviadosSilicioPuro;
-    else if (nomeItem == "Agua") ++enviadosAgua;
-    else if (nomeItem == "Kit de habitat") ++enviadosKitHabitat;
+    if (nomeItem == "minerio_ferro") ++enviadosMinerioFerro;
+    else if (nomeItem == "silicio_bruto") ++enviadosSilicioBruto;
+    else if (nomeItem == "gelo") ++enviadosGelo;
+    else if (nomeItem == "placa_ferro") ++enviadosPlacaFerro;
+    else if (nomeItem == "silicio_puro") ++enviadosSilicioPuro;
+    else if (nomeItem == "agua") ++enviadosAgua;
+    else if (nomeItem == "kit_habitat") ++enviadosKitHabitat;
 }
 
 string Fabrica::getResumoUltimoInstante() const {

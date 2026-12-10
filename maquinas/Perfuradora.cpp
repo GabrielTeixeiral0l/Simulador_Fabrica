@@ -87,7 +87,6 @@ void Perfuradora::operar(Fabrica& fabrica, int linha, int coluna) {
     }
 
     itemArmazenado = novoItem;
-    tentarEnviarItem(fabrica, linha, coluna, itemArmazenado);
 }
 
 bool Perfuradora::podeMelhorar() const noexcept {
