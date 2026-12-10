@@ -23,7 +23,7 @@ bool Silo::aceitaItem(Item* item) {
 }
 
 void Silo::operar(Fabrica& fabrica, int linha, int coluna) {
-    if (armazenamento.getQuantidadeTotal() > 0 && FerramentasAuxiliares::probabilidadeOcorre(probPerda)) {
+    if (armazenamento.getQuantidadeTotal() > 0 && FerramentasAuxiliares::ocorreEvento(probPerda)) {
         armazenamento.descartarItemMaisAntigo();
     }
 

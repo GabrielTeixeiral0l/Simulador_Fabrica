@@ -80,7 +80,7 @@ void Perfuradora::operar(Fabrica& fabrica, int linha, int coluna) {
         return;
     }
 
-    if (FerramentasAuxiliares::probabilidadeOcorre(probPerda)) {
+    if (FerramentasAuxiliares::ocorreEvento(probPerda)) {
         delete novoItem;
         return;
     }

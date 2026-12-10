@@ -14,7 +14,7 @@ public:
     static int converterInteiro(const std::string& s) noexcept;
 
     static int gerarInteiro(int min, int max);
-    static bool probabilidadeOcorre(int percentagem);
+    static bool ocorreEvento(int percentagem);
 };
 
 #endif // SIMULADOR_FERRAMENTASAUXILIARES_H

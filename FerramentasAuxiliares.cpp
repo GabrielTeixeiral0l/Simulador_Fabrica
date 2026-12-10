@@ -49,7 +49,7 @@ int FerramentasAuxiliares::gerarInteiro(int min, int max) {
     return distribuicao(gerador);
 }
 
-bool FerramentasAuxiliares::probabilidadeOcorre(int percentagem) {
+bool FerramentasAuxiliares::ocorreEvento(int percentagem) {
     if (percentagem <= 0) {
         return false;
     }
