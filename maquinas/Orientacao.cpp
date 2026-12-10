@@ -49,6 +49,10 @@ bool Orientacao::igualA(const Orientacao& outra) const noexcept {
     return direcao == outra.direcao;
 }
 
+bool Orientacao::isDirecaoValida(char c) noexcept {
+    return c == Norte || c == Este || c == Sul || c == Oeste;
+}
+
 Orientacao Orientacao::deChar(char c) noexcept {
     switch (c) {
         case 'c': case 'C': case '^': return Orientacao(Norte);

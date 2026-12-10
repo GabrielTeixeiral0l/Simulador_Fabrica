@@ -22,6 +22,7 @@ public:
     int getPassoColuna() const noexcept;
 
     bool igualA(const Orientacao& outra) const noexcept;
+    static bool isDirecaoValida(char c) noexcept;
     static Orientacao deChar(char c) noexcept;
 };
 

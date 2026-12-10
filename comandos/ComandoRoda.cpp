@@ -1,3 +1,4 @@
+#include "../maquinas/Orientacao.h"
 #include "ComandoRoda.h"
 #include "../FerramentasAuxiliares.h"
 #include "../Fabrica.h"
@@ -15,7 +16,7 @@ bool ComandoRoda::validar() const {
         return false;
     }
     char d = direcao[0];
-    return d == 'c' || d == 'b' || d == 'e' || d == 'd';
+    return Orientacao::isDirecaoValida(d);
 }
 
 string ComandoRoda::getAjudaSimples() const {
