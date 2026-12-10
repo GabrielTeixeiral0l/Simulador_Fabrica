@@ -19,7 +19,7 @@ Perfuradora::Perfuradora(Orientacao orientacao) noexcept
 
 Perfuradora::Perfuradora(const Perfuradora& outro)
     : Maquina(outro),
-      itemArmazenado(Maquina::clonarItem(outro.itemArmazenado)),
+      itemArmazenado(Maquina::duplicarItem(outro.itemArmazenado)),
       instantesPassados(outro.instantesPassados),
       probPerda(outro.probPerda) {}
 

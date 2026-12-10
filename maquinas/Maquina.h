@@ -49,7 +49,7 @@ public:
     virtual void aplicarMelhoria() noexcept;
 
     static Orientacao charParaOrientacao(char c) noexcept;
-    static Item* clonarItem(const Item* item);
+    static Item* duplicarItem(const Item* item);
     static void libertarItem(Item*& item) noexcept;
     static Maquina* criar(const std::string& tipo, Orientacao orientacao = Orientacao::Este);
 

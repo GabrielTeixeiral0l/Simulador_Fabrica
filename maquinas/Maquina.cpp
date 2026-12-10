@@ -33,7 +33,7 @@ Maquina& Maquina::operator=(const Maquina& outro) noexcept {
     return *this;
 }
 
-Item* Maquina::clonarItem(const Item* item) {
+Item* Maquina::duplicarItem(const Item* item) {
     return (item != nullptr) ? item->duplicar() : nullptr;
 }
 

@@ -24,7 +24,7 @@ Oficina::Oficina(const Oficina& outro)
       agua(outro.agua),
       instantesPassados(outro.instantesPassados),
       melhorias(outro.melhorias),
-      kitPronto(Maquina::clonarItem(outro.kitPronto)) {}
+      kitPronto(Maquina::duplicarItem(outro.kitPronto)) {}
 
 void Oficina::swap(Oficina& outro) noexcept {
     std::swap(placasFerro, outro.placasFerro);

@@ -12,7 +12,7 @@ Transportador::Transportador(Orientacao orientacao) noexcept
 
 Transportador::Transportador(const Transportador& outro)
     : Maquina(outro),
-      itemArmazenado(Maquina::clonarItem(outro.itemArmazenado)) {}
+      itemArmazenado(Maquina::duplicarItem(outro.itemArmazenado)) {}
 
 void Transportador::swap(Transportador& outro) noexcept {
     std::swap(itemArmazenado, outro.itemArmazenado);

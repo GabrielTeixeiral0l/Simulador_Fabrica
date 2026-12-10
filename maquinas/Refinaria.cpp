@@ -18,8 +18,8 @@ Refinaria::Refinaria(Orientacao orientacao) noexcept
 
 Refinaria::Refinaria(const Refinaria& outro)
     : Maquina(outro),
-      itemEntrada(Maquina::clonarItem(outro.itemEntrada)),
-      itemSaida(Maquina::clonarItem(outro.itemSaida)),
+      itemEntrada(Maquina::duplicarItem(outro.itemEntrada)),
+      itemSaida(Maquina::duplicarItem(outro.itemSaida)),
       instantesPassados(outro.instantesPassados) {}
 
 void Refinaria::swap(Refinaria& outro) noexcept {

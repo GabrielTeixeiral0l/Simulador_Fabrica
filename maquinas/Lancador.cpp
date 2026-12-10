@@ -16,7 +16,7 @@ Lancador::Lancador(Orientacao orientacao) noexcept
 
 Lancador::Lancador(const Lancador& outro)
     : Maquina(outro),
-      itemArmazenado(Maquina::clonarItem(outro.itemArmazenado)),
+      itemArmazenado(Maquina::duplicarItem(outro.itemArmazenado)),
       instantesRecarga(outro.instantesRecarga),
       probPerda(outro.probPerda) {}
 
