@@ -280,16 +280,12 @@ void Fabrica::avancarInstante(int numInstantes) {
         int maquinasBloqueadas = 0;
         int depositosEsgotados = 0;
 
-        for (int linha = 0; linha < linhas; ++linha) {
-            for (int coluna = 0; coluna < colunas; ++coluna) {
-                if (grelha[linha][coluna] != nullptr) {
-                    Maquina* m = grelha[linha][coluna]->getMaquina();
-                    if (m != nullptr) {
-                        m->setAtuouNoInstante(false);
-                    }
-                }
+        paraCadaCelula([](int, int, Terreno* t) {
+            Maquina* m = t->getMaquina();
+            if (m != nullptr) {
+                m->setAtuouNoInstante(false);
             }
-        }
+        });
 
         for (int linha = 0; linha < linhas; ++linha) {
             for (int coluna = 0; coluna < colunas; ++coluna) {
