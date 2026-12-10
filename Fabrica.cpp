@@ -87,18 +87,18 @@ void Fabrica::sortearPosicaoLivre(int& linha, int& coluna) const {
     } while (grelha[linha][coluna] != nullptr && !grelha[linha][coluna]->isSolo());
 }
 
-void Fabrica::criarCrateras(int numCrateras) {
+void Fabrica::criarCrateras(int numeroCrateras) {
     int linha, coluna;
-    for (int i = 0; i < numCrateras; ++i) {
+    for (int i = 0; i < numeroCrateras; ++i) {
         sortearPosicaoLivre(linha, coluna);
         delete grelha[linha][coluna];
         grelha[linha][coluna] = new Cratera();
     }
 }
 
-void Fabrica::criarDepositos(int numDepositos, const string& nome, char simbolo) {
+void Fabrica::criarDepositos(int numeroDepositos, const string& nome, char simbolo) {
     int linha, coluna;
-    for (int i = 0; i < numDepositos; ++i) {
+    for (int i = 0; i < numeroDepositos; ++i) {
         sortearPosicaoLivre(linha, coluna);
         int qtd = FerramentasAuxiliares::gerarInteiro(Settings::deposito_quantidade_min, Settings::deposito_quantidade_max);
         delete grelha[linha][coluna];
@@ -106,31 +106,31 @@ void Fabrica::criarDepositos(int numDepositos, const string& nome, char simbolo)
     }
 }
 
-bool Fabrica::parseCoordenadas(const string& coord, int& linha, int& coluna) noexcept {
-    if (!FerramentasAuxiliares::isCoordenada(coord)) {
+bool Fabrica::parseCoordenadas(const string& coordenadas, int& linha, int& coluna) noexcept {
+    if (!FerramentasAuxiliares::isCoordenada(coordenadas)) {
         return false;
     }
-    char l = coord[0], c = coord[1];
+    char l = coordenadas[0], c = coordenadas[1];
     linha = (l >= 'a' && l <= 'z') ? (l - 'a') : (l - 'A');
     coluna = (c >= 'a' && c <= 'z') ? (c - 'a') : (c - 'A');
     return true;
 }
 
-Terreno* Fabrica::obterTerrenoPorCoord(const string& coord) noexcept {
+Terreno* Fabrica::obterTerrenoPorCoord(const string& coordenadas) noexcept {
     int l, c;
-    if (!parseCoordenadas(coord, l, c) || !estaDentroDosLimites(l, c)) {
+    if (!parseCoordenadas(coordenadas, l, c) || !estaDentroDosLimites(l, c)) {
         return nullptr;
     }
     return grelha[l][c];
 }
 
-bool Fabrica::gerarAleatoria(int numLinhas, int numColunas) {
-    if (numLinhas < 1 || numLinhas > Settings::fabrica_max_linhas || numColunas < 1 || numColunas > Settings::fabrica_max_colunas) {
+bool Fabrica::gerarAleatoria(int numeroLinhas, int numeroColunas) {
+    if (numeroLinhas < 1 || numeroLinhas > Settings::fabrica_max_linhas || numeroColunas < 1 || numeroColunas > Settings::fabrica_max_colunas) {
         return false;
     }
 
-    linhas = numLinhas;
-    colunas = numColunas;
+    linhas = numeroLinhas;
+    colunas = numeroColunas;
     limparGrelha();
     creditos = Settings::fabrica_creditos_iniciais;
     instante = 1;
@@ -208,13 +208,13 @@ bool Fabrica::carregarFicheiro(const string& nomeFicheiro) {
     return true;
 }
 
-bool Fabrica::comprarMaquina(const string& tipo, const string& coord, char direcao) {
-    Terreno* terreno = obterTerrenoPorCoord(coord);
+bool Fabrica::comprarMaquina(const string& tipoMaquina, const string& coordenadas, char orientacao) {
+    Terreno* terreno = obterTerrenoPorCoord(coordenadas);
     if (terreno == nullptr || !terreno->podeConstruir()) {
         return false;
     }
 
-    Maquina* novaMaquina = Maquina::criar(tipo, Maquina::charParaOrientacao(direcao));
+    Maquina* novaMaquina = Maquina::criar(tipoMaquina, Maquina::charParaOrientacao(orientacao));
     if (novaMaquina == nullptr) {
         return false;
     }
@@ -229,8 +229,8 @@ bool Fabrica::comprarMaquina(const string& tipo, const string& coord, char direc
     return true;
 }
 
-bool Fabrica::venderMaquina(const string& coord) {
-    Terreno* terreno = obterTerrenoPorCoord(coord);
+bool Fabrica::venderMaquina(const string& coordenadas) {
+    Terreno* terreno = obterTerrenoPorCoord(coordenadas);
     if (terreno == nullptr) {
         return false;
     }
@@ -252,27 +252,27 @@ bool Fabrica::venderMaquina(const string& coord) {
     return true;
 }
 
-bool Fabrica::rodarMaquina(const string& coord, char direcao) {
-    if (direcao != 'c' && direcao != 'b' && direcao != 'e' && direcao != 'd') {
+bool Fabrica::rodarMaquina(const string& coordenadas, char orientacao) {
+    if (orientacao != 'c' && orientacao != 'b' && orientacao != 'e' && orientacao != 'd') {
         return false;
     }
 
-    Terreno* terreno = obterTerrenoPorCoord(coord);
+    Terreno* terreno = obterTerrenoPorCoord(coordenadas);
     Maquina* maquina = (terreno != nullptr) ? terreno->getMaquina() : nullptr;
     if (maquina == nullptr) {
         return false;
     }
 
-    maquina->setOrientacao(Maquina::charParaOrientacao(direcao));
+    maquina->setOrientacao(Maquina::charParaOrientacao(orientacao));
     return true;
 }
 
-void Fabrica::avancarInstante(int numInstantes) {
-    if (numInstantes < 1) {
+void Fabrica::avancarInstante(int numeroInstantes) {
+    if (numeroInstantes < 1) {
         return;
     }
 
-    for (int passo = 0; passo < numInstantes; ++passo) {
+    for (int passo = 0; passo < numeroInstantes; ++passo) {
         ++instante;
         const int creditosAntes = creditos;
         int enviadosNoInstante = 0;
@@ -503,11 +503,11 @@ bool Fabrica::contratarEngenheiro(const string& nome, int& idCriado) {
     return true;
 }
 
-bool Fabrica::atribuirEngenheiro(int idEngenheiro, const string& coord, string& mensagem) {
-    Terreno* terreno = obterTerrenoPorCoord(coord);
+bool Fabrica::atribuirEngenheiro(int idEngenheiro, const string& coordenadas, string& mensagem) {
+    Terreno* terreno = obterTerrenoPorCoord(coordenadas);
     Maquina* destino = (terreno != nullptr) ? terreno->getMaquina() : nullptr;
     if (destino == nullptr) {
-        mensagem = "Posicao invalida ou sem maquina em '" + coord + "'.";
+        mensagem = "Posicao invalida ou sem maquina em '" + coordenadas + "'.";
         return false;
     }
 
@@ -517,7 +517,7 @@ bool Fabrica::atribuirEngenheiro(int idEngenheiro, const string& coord, string& 
             eng.setMaquinaId(destino->getId());
             destino->adicionarEngenheiro();
             mensagem = "Engenheiro #" + std::to_string(idEngenheiro) + " (" + eng.getNome() +
-                       ") atribuido a maquina em '" + coord + "'.";
+                       ") atribuido a maquina em '" + coordenadas + "'.";
             return true;
         }
     }
@@ -537,16 +537,16 @@ bool Fabrica::despedirEngenheiro(int idEngenheiro) {
     return false;
 }
 
-bool Fabrica::melhorarMaquina(const string& coord, string& mensagem) {
-    Terreno* terreno = obterTerrenoPorCoord(coord);
+bool Fabrica::melhorarMaquina(const string& coordenadas, string& mensagem) {
+    Terreno* terreno = obterTerrenoPorCoord(coordenadas);
     Maquina* maquina = (terreno != nullptr) ? terreno->getMaquina() : nullptr;
     if (maquina == nullptr) {
-        mensagem = "Posicao invalida ou sem maquina em '" + coord + "'.";
+        mensagem = "Posicao invalida ou sem maquina em '" + coordenadas + "'.";
         return false;
     }
 
     if (!maquina->podeMelhorar()) {
-        mensagem = "Maquina em '" + coord + "' nao pode ser melhorada (ou ja atingiu o maximo).";
+        mensagem = "Maquina em '" + coordenadas + "' nao pode ser melhorada (ou ja atingiu o maximo).";
         return false;
     }
 
@@ -559,7 +559,7 @@ bool Fabrica::melhorarMaquina(const string& coord, string& mensagem) {
     creditos -= custo;
     maquina->aplicarMelhoria();
     verificarFalenciaEngenheiros();
-    mensagem = "Maquina em '" + coord + "' melhorada por " + std::to_string(custo) + " creditos.";
+    mensagem = "Maquina em '" + coordenadas + "' melhorada por " + std::to_string(custo) + " creditos.";
     return true;
 }
 
