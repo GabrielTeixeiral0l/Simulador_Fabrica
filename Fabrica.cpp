@@ -273,19 +273,64 @@ void Fabrica::avancarInstante(int numInstantes) {
 
     for (int passo = 0; passo < numInstantes; ++passo) {
         ++instante;
+        const int creditosAntes = creditos;
+        int enviadosNoInstante = 0;
+        int creditosGanhosNoInstante = 0;
+        int maquinasAtuaram = 0;
+        int depositosEsgotados = 0;
+
         for (int linha = 0; linha < linhas; ++linha) {
             for (int coluna = 0; coluna < colunas; ++coluna) {
                 if (grelha[linha][coluna] != nullptr) {
                     Maquina* maquina = grelha[linha][coluna]->getMaquina();
                     if (maquina != nullptr) {
+                        const int creditosPreMaquina = creditos;
                         maquina->operar(*this, linha, coluna);
+                        ++maquinasAtuaram;
+                        if (creditos > creditosPreMaquina) {
+                            const int ganho = creditos - creditosPreMaquina;
+                            creditosGanhosNoInstante += ganho;
+                            ++enviadosNoInstante;
+                        }
                     }
                 }
             }
         }
 
-        creditos -= static_cast<int>(engenheiros.size()) * Settings::engenheiro_salario;
+        const int totalAntesEnvio = enviadosMinerioFerro + enviadosSilicioBruto + enviadosGelo +
+                                    enviadosPlacaFerro + enviadosSilicioPuro + enviadosAgua + enviadosKitHabitat;
+        (void)totalAntesEnvio;
+
+        const int salarios = static_cast<int>(engenheiros.size()) * Settings::engenheiro_salario;
+        creditos -= salarios;
+        const int engAntesFalencia = static_cast<int>(engenheiros.size());
         verificarFalenciaEngenheiros();
+        const bool falenciaOcorreu = (engAntesFalencia > 0 && engenheiros.empty());
+
+        std::string partes;
+        if (maquinasAtuaram > 0) {
+            partes += std::to_string(maquinasAtuaram) + " maq";
+        }
+        if (enviadosNoInstante > 0) {
+            if (!partes.empty()) partes += ", ";
+            partes += "env:" + std::to_string(enviadosNoInstante) + " (+" + std::to_string(creditosGanhosNoInstante) + " cr)";
+        }
+        if (salarios > 0) {
+            if (!partes.empty()) partes += ", ";
+            partes += "sal:-" + std::to_string(salarios);
+        }
+        if (falenciaOcorreu) {
+            if (!partes.empty()) partes += ", ";
+            partes += "eng sairam";
+        }
+        if (depositosEsgotados > 0) {
+            if (!partes.empty()) partes += ", ";
+            partes += "dep esg:" + std::to_string(depositosEsgotados);
+        }
+        if (partes.empty() && creditos != creditosAntes) {
+            partes = "creditos alterados";
+        }
+        resumoUltimoInstante = partes.empty() ? "Sem atividade" : partes;
     }
 }
 
@@ -295,7 +340,7 @@ string Fabrica::getInfoPosicao(int linha, int coluna) const {
     }
 
     string rotuloPosicao;
-    if (linha >= 0 && linha <= 25 && coluna >= 0 && coluna <= 25) {
+    if (linha >= 0 && linha < Settings::fabrica_max_linhas && coluna >= 0 && coluna < Settings::fabrica_max_colunas) {
         rotuloPosicao += static_cast<char>('a' + linha);
         rotuloPosicao += static_cast<char>('a' + coluna);
     } else {
@@ -491,4 +536,45 @@ bool Fabrica::melhorarMaquina(const string& coord, string& mensagem) {
 
 int Fabrica::getNumEngenheiros() const noexcept {
     return static_cast<int>(engenheiros.size());
+}
+
+void Fabrica::registarEnvioTerra(const string& nomeItem, int valorCreditos) {
+    adicionarCreditos(valorCreditos);
+    if (nomeItem == "Minerio de ferro") ++enviadosMinerioFerro;
+    else if (nomeItem == "Silicio bruto") ++enviadosSilicioBruto;
+    else if (nomeItem == "Gelo") ++enviadosGelo;
+    else if (nomeItem == "Placa de ferro") ++enviadosPlacaFerro;
+    else if (nomeItem == "Silicio puro") ++enviadosSilicioPuro;
+    else if (nomeItem == "Agua") ++enviadosAgua;
+    else if (nomeItem == "Kit de habitat") ++enviadosKitHabitat;
+}
+
+string Fabrica::getResumoUltimoInstante() const {
+    return resumoUltimoInstante;
+}
+
+string Fabrica::getInfoEngenheiros() const {
+    if (engenheiros.empty()) {
+        return "    (nenhum engenheiro contratado)\n";
+    }
+    string out;
+    for (const auto& eng : engenheiros) {
+        out += "    - #" + std::to_string(eng.getId()) + " " + eng.getNome() + ": ";
+        if (eng.estaLivre()) {
+            out += "livre\n";
+        } else {
+            out += "associado a maquina ID " + std::to_string(eng.getMaquinaId()) + "\n";
+        }
+    }
+    return out;
+}
+
+string Fabrica::getInfoTotaisEnviados() const {
+    return "    - Minerio de ferro: " + std::to_string(enviadosMinerioFerro) + "\n"
+         + "    - Silicio bruto: " + std::to_string(enviadosSilicioBruto) + "\n"
+         + "    - Gelo: " + std::to_string(enviadosGelo) + "\n"
+         + "    - Placa de ferro: " + std::to_string(enviadosPlacaFerro) + "\n"
+         + "    - Silicio puro: " + std::to_string(enviadosSilicioPuro) + "\n"
+         + "    - Agua: " + std::to_string(enviadosAgua) + "\n"
+         + "    - Kit de habitat: " + std::to_string(enviadosKitHabitat) + "\n";
 }

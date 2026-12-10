@@ -65,7 +65,7 @@ void Lancador::operar(Fabrica& fabrica, int, int) {
 
     if (itemArmazenado != nullptr && instantesRecarga >= recargaEfetiva) {
         if (!FerramentasAuxiliares::probabilidadeOcorre(probPerda)) {
-            fabrica.adicionarCreditos(itemArmazenado->getValor());
+            fabrica.registarEnvioTerra(itemArmazenado->getNome(), itemArmazenado->getValor());
         }
         delete itemArmazenado;
         itemArmazenado = nullptr;

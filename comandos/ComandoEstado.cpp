@@ -19,7 +19,7 @@ string ComandoEstado::getAjudaSimples() const {
 
 string ComandoEstado::getAjuda() const {
     return getAjudaSimples() + "\n"
-           "  Significado: Apresenta o estado geral da simulacao (instante, creditos e maquinas).\n"
+           "  Significado: Apresenta instante, creditos, maquinas, engenheiros e itens enviados para a Terra.\n"
            "  Condicoes em que falha: parametros adicionais inesperados.\n"
            "  Exemplo: estado";
 }
@@ -39,7 +39,10 @@ string ComandoEstado::executar(Fabrica& fabrica, Simulador&) {
                 const Maquina* m = t->getMaquina();
                 char lChar = static_cast<char>('a' + l);
                 char cChar = static_cast<char>('a' + c);
-                maquinasOss << "    - [" << lChar << cChar << "] " << m->getDescricao() << " (ID: " << m->getId() << ")\n";
+                maquinasOss << "    - [" << lChar << cChar << "] " << m->getDescricao()
+                           << " (ID: " << m->getId()
+                           << ", dir: " << m->getOrientacaoNome()
+                           << ", eng: " << m->getNumEngenheiros() << ")\n";
                 ++numMaquinas;
             }
         }
@@ -50,6 +53,13 @@ string ComandoEstado::executar(Fabrica& fabrica, Simulador&) {
     } else {
         oss << maquinasOss.str();
     }
+
+    oss << "  Engenheiros (" << fabrica.getNumEngenheiros() << "):\n"
+        << fabrica.getInfoEngenheiros();
+
+    oss << "  Itens enviados com sucesso para a Terra (desde o inicio):\n"
+        << fabrica.getInfoTotaisEnviados();
+
     return oss.str();
 }
 

@@ -16,6 +16,14 @@ class Fabrica {
     Terreno* grelha[Settings::fabrica_max_linhas][Settings::fabrica_max_colunas]{};
     std::vector<Engenheiro> engenheiros;
     int proximoIdEngenheiro;
+    int enviadosMinerioFerro = 0;
+    int enviadosSilicioBruto = 0;
+    int enviadosGelo = 0;
+    int enviadosPlacaFerro = 0;
+    int enviadosSilicioPuro = 0;
+    int enviadosAgua = 0;
+    int enviadosKitHabitat = 0;
+    std::string resumoUltimoInstante = "Nenhum instante executado";
 
     Maquina* encontrarMaquinaPorId(int id) noexcept;
     void desassociarEngenheiro(Engenheiro& eng) noexcept;
@@ -52,6 +60,10 @@ public:
     void avancarInstante(int numeroInstantes = 1);
 
     void adicionarCreditos(int valor) noexcept;
+    void registarEnvioTerra(const std::string& nomeItem, int valorCreditos);
+    std::string getResumoUltimoInstante() const;
+    std::string getInfoEngenheiros() const;
+    std::string getInfoTotaisEnviados() const;
     static void getPosicaoAdjacente(int linha, int coluna, const Orientacao& orientacao, int& linhaDestino, int& colunaDestino) noexcept;
 
     std::string getInfoPosicao(int linha, int coluna) const;
