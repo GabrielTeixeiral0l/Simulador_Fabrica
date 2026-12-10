@@ -16,11 +16,11 @@ char Orientacao::getDirecao() const noexcept {
 
 string Orientacao::getNome() const {
     switch (direcao) {
-        case Norte: return "Cima";
-        case Este:  return "Direita";
-        case Sul:   return "Baixo";
-        case Oeste: return "Esquerda";
-        default:    return "Cima";
+        case Norte: return "Norte";
+        case Este:  return "Este";
+        case Sul:   return "Sul";
+        case Oeste: return "Oeste";
+        default:    return "Norte";
     }
 }
 
