@@ -1,3 +1,4 @@
+#include "itens/Item.h"
 #include "Fabrica.h"
 #include "terreno/Solo.h"
 #include "terreno/Cratera.h"
@@ -564,6 +565,13 @@ bool Fabrica::melhorarMaquina(const string& coord, string& mensagem) {
 
 int Fabrica::getNumEngenheiros() const noexcept {
     return static_cast<int>(engenheiros.size());
+}
+
+void Fabrica::registarEnvioTerra(const Item& item) {
+    adicionarCreditos(item.getValor());
+    item.contabilizarEnvioTerra(enviadosMinerioFerro, enviadosSilicioBruto, enviadosGelo,
+                                 enviadosPlacaFerro, enviadosSilicioPuro, enviadosAgua,
+                                 enviadosKitHabitat);
 }
 
 void Fabrica::registarEnvioTerra(const string& nomeItem, int valorCreditos) {

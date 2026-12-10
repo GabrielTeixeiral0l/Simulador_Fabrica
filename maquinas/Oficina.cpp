@@ -66,14 +66,10 @@ bool Oficina::aceitaItem(Item* item) {
         return false;
     }
 
-    const string nome = item->getNome();
-    if (nome == "placa_ferro" && placasFerro < Settings::oficina_receita_placas_ferro) {
-        ++placasFerro;
-    } else if (nome == "silicio_puro" && silicioPuro < Settings::oficina_receita_silicio_puro) {
-        ++silicioPuro;
-    } else if (nome == "agua" && agua < Settings::oficina_receita_agua) {
-        ++agua;
-    } else {
+    if (!item->aceitarEmOficina(placasFerro, silicioPuro, agua,
+                                  Settings::oficina_receita_placas_ferro,
+                                  Settings::oficina_receita_silicio_puro,
+                                  Settings::oficina_receita_agua)) {
         return false;
     }
 

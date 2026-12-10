@@ -9,6 +9,8 @@
 #include "terreno/Terreno.h"
 #include "maquinas/Maquina.h"
 
+class Item;
+
 class Fabrica {
     int linhas;
     int colunas;
@@ -81,6 +83,7 @@ public:
     void avancarInstante(int numeroInstantes = 1);
 
     void adicionarCreditos(int valor) noexcept;
+    void registarEnvioTerra(const Item& item);
     void registarEnvioTerra(const std::string& nomeItem, int valorCreditos);
     std::string getResumoUltimoInstante() const;
     std::string getInfoEngenheiros() const;

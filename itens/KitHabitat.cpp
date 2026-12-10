@@ -9,3 +9,7 @@ KitHabitat::~KitHabitat() noexcept = default;
 Item* KitHabitat::duplicar() const {
     return new KitHabitat(*this);
 }
+
+void KitHabitat::contabilizarEnvioTerra(int&, int&, int&, int&, int&, int&, int& kitHabitat) const noexcept {
+    ++kitHabitat;
+}

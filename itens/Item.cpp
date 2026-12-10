@@ -19,3 +19,17 @@ char Item::getSimbolo() const noexcept {
 int Item::getValor() const noexcept {
     return valor;
 }
+
+bool Item::podeRefinar() const noexcept {
+    return false;
+}
+
+Item* Item::criarItemRefinado() const {
+    return nullptr;
+}
+
+bool Item::aceitarEmOficina(int&, int&, int&, int, int, int) const noexcept {
+    return false;
+}
+
+void Item::contabilizarEnvioTerra(int&, int&, int&, int&, int&, int&, int&) const noexcept {}
