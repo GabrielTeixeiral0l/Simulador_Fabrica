@@ -23,8 +23,9 @@ string ComandoGrava::getAjuda() const {
            "  Exemplo: grava antes";
 }
 
-string ComandoGrava::executar(Fabrica&, Simulador&) {
-    return ""; // TODO
+string ComandoGrava::executar(Fabrica&, Simulador& simulador) {
+    simulador.gravarFabrica(nome);
+    return "Fabrica gravada com o nome '" + nome + "'.";
 }
 
 Comando* ComandoGrava::criarDeStream(std::istringstream& iss) {

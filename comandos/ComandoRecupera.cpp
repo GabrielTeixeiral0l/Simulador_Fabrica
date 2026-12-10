@@ -23,8 +23,11 @@ string ComandoRecupera::getAjuda() const {
            "  Exemplo: recupera antes";
 }
 
-string ComandoRecupera::executar(Fabrica&, Simulador&) {
-    return ""; // TODO
+string ComandoRecupera::executar(Fabrica&, Simulador& simulador) {
+    if (!simulador.recuperarFabrica(nome)) {
+        return "Gravacao '" + nome + "' nao encontrada.";
+    }
+    return "Fabrica recuperada a partir de '" + nome + "' (engenheiros livres).";
 }
 
 Comando* ComandoRecupera::criarDeStream(std::istringstream& iss) {

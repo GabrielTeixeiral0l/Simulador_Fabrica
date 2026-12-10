@@ -3,6 +3,7 @@
 
 #include "Fabrica.h"
 #include "Ecra.h"
+#include <map>
 #include <string>
 
 class Simulador {
@@ -10,6 +11,7 @@ class Simulador {
     Ecra ecra;
     bool emExecucao;
     std::string ultimaMensagem;
+    std::map<std::string, Fabrica> gravacoes;
 
     void desenharEcraInicial();
     void desenharRegua() noexcept;
@@ -25,6 +27,9 @@ public:
     std::string processarLinha(const std::string& linha);
     void parar() noexcept;
     void executar();
+
+    void gravarFabrica(const std::string& nome);
+    bool recuperarFabrica(const std::string& nome);
 };
 
 #endif // SIMULADOR_H

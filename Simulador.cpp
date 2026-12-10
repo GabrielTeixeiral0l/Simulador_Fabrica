@@ -133,6 +133,19 @@ void Simulador::parar() noexcept {
     emExecucao = false;
 }
 
+void Simulador::gravarFabrica(const std::string& nome) {
+    gravacoes.insert_or_assign(nome, fabrica);
+}
+
+bool Simulador::recuperarFabrica(const std::string& nome) {
+    auto it = gravacoes.find(nome);
+    if (it == gravacoes.end()) {
+        return false;
+    }
+    fabrica = it->second;
+    return true;
+}
+
 void Simulador::executar() {
     emExecucao = true;
     atualizarEcra();
