@@ -277,29 +277,60 @@ void Fabrica::avancarInstante(int numInstantes) {
         int enviadosNoInstante = 0;
         int creditosGanhosNoInstante = 0;
         int maquinasAtuaram = 0;
+        int maquinasBloqueadas = 0;
         int depositosEsgotados = 0;
 
         for (int linha = 0; linha < linhas; ++linha) {
             for (int coluna = 0; coluna < colunas; ++coluna) {
                 if (grelha[linha][coluna] != nullptr) {
-                    Maquina* maquina = grelha[linha][coluna]->getMaquina();
-                    if (maquina != nullptr) {
-                        const int creditosPreMaquina = creditos;
-                        maquina->operar(*this, linha, coluna);
-                        ++maquinasAtuaram;
-                        if (creditos > creditosPreMaquina) {
-                            const int ganho = creditos - creditosPreMaquina;
-                            creditosGanhosNoInstante += ganho;
-                            ++enviadosNoInstante;
-                        }
+                    Maquina* m = grelha[linha][coluna]->getMaquina();
+                    if (m != nullptr) {
+                        m->setAtuouNoInstante(false);
                     }
                 }
             }
         }
 
-        const int totalAntesEnvio = enviadosMinerioFerro + enviadosSilicioBruto + enviadosGelo +
-                                    enviadosPlacaFerro + enviadosSilicioPuro + enviadosAgua + enviadosKitHabitat;
-        (void)totalAntesEnvio;
+        for (int linha = 0; linha < linhas; ++linha) {
+            for (int coluna = 0; coluna < colunas; ++coluna) {
+                Terreno* t = grelha[linha][coluna];
+                if (t == nullptr) {
+                    continue;
+                }
+                Maquina* maquina = t->getMaquina();
+                if (maquina == nullptr || maquina->jaAtuouNoInstante()) {
+                    continue;
+                }
+
+                const int creditosPreMaquina = creditos;
+                const string descAntes = maquina->getDescricao();
+                maquina->operar(*this, linha, coluna);
+                maquina->setAtuouNoInstante(true);
+                ++maquinasAtuaram;
+
+                if (creditos > creditosPreMaquina) {
+                    const int ganho = creditos - creditosPreMaquina;
+                    creditosGanhosNoInstante += ganho;
+                    ++enviadosNoInstante;
+                }
+
+                if (descAntes == maquina->getDescricao() && maquina->getSimbolo() != 'S') {
+                    ++maquinasBloqueadas;
+                }
+
+                Deposito* dep = dynamic_cast<Deposito*>(grelha[linha][coluna]);
+                if (dep != nullptr && dep->getQuantidade() <= 0) {
+                    Maquina* mAtual = dep->removerMaquina();
+                    delete dep;
+                    Solo* novoSolo = new Solo();
+                    if (mAtual != nullptr) {
+                        novoSolo->colocarMaquina(mAtual);
+                    }
+                    grelha[linha][coluna] = novoSolo;
+                    ++depositosEsgotados;
+                }
+            }
+        }
 
         const int salarios = static_cast<int>(engenheiros.size()) * Settings::engenheiro_salario;
         creditos -= salarios;
@@ -315,6 +346,14 @@ void Fabrica::avancarInstante(int numInstantes) {
             if (!partes.empty()) partes += ", ";
             partes += "env:" + std::to_string(enviadosNoInstante) + " (+" + std::to_string(creditosGanhosNoInstante) + " cr)";
         }
+        if (maquinasBloqueadas > 0) {
+            if (!partes.empty()) partes += ", ";
+            partes += "paradas:" + std::to_string(maquinasBloqueadas);
+        }
+        if (depositosEsgotados > 0) {
+            if (!partes.empty()) partes += ", ";
+            partes += "dep esg:" + std::to_string(depositosEsgotados);
+        }
         if (salarios > 0) {
             if (!partes.empty()) partes += ", ";
             partes += "sal:-" + std::to_string(salarios);
@@ -322,10 +361,6 @@ void Fabrica::avancarInstante(int numInstantes) {
         if (falenciaOcorreu) {
             if (!partes.empty()) partes += ", ";
             partes += "eng sairam";
-        }
-        if (depositosEsgotados > 0) {
-            if (!partes.empty()) partes += ", ";
-            partes += "dep esg:" + std::to_string(depositosEsgotados);
         }
         if (partes.empty() && creditos != creditosAntes) {
             partes = "creditos alterados";
@@ -355,7 +390,9 @@ string Fabrica::getInfoPosicao(int linha, int coluna) const {
     string descricao = terreno->getDescricao();
     const Maquina* maquina = terreno->getMaquina();
     if (maquina != nullptr) {
-        descricao += " [ID: " + std::to_string(maquina->getId()) + "]";
+        descricao += " [ID: " + std::to_string(maquina->getId())
+                  + ", dir: " + maquina->getOrientacaoNome()
+                  + ", eng: " + std::to_string(maquina->getNumEngenheiros()) + "]";
     }
 
     return "Posicao " + rotuloPosicao + ": " + descricao;

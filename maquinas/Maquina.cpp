@@ -98,6 +98,14 @@ bool Maquina::aceitaItem(Item*) {
     return false;
 }
 
+bool Maquina::jaAtuouNoInstante() const noexcept {
+    return atuouNoInstante;
+}
+
+void Maquina::setAtuouNoInstante(bool valor) noexcept {
+    atuouNoInstante = valor;
+}
+
 Orientacao Maquina::charParaOrientacao(char c) noexcept {
     switch (c) {
         case 'c': return Orientacao(Orientacao::Norte);
@@ -133,7 +141,9 @@ void Maquina::tentarEnviarItem(Fabrica& fabrica, int linha, int coluna, Item*& i
         return;
     }
 
-    if (terrenoDestino->getMaquina()->aceitaItem(item)) {
+    Maquina* destino = terrenoDestino->getMaquina();
+    if (destino->aceitaItem(item)) {
+        destino->setAtuouNoInstante(true);
         item = nullptr;
     }
 }

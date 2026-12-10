@@ -13,6 +13,7 @@ class Maquina {
     Orientacao orientacao;
     int custo;
     int numEngenheiros;
+    bool atuouNoInstante = false;
 
 public:
     explicit Maquina(int custo, Orientacao orientacao = Orientacao::Norte) noexcept;
@@ -25,6 +26,8 @@ public:
     virtual void operar(Fabrica& fabrica, int linha, int coluna) = 0;
     virtual Maquina* duplicar() const = 0;
     virtual bool aceitaItem(Item* item);
+    bool jaAtuouNoInstante() const noexcept;
+    void setAtuouNoInstante(bool valor) noexcept;
 
     void rodar() noexcept;
     void setOrientacao(Orientacao novaOrientacao) noexcept;
