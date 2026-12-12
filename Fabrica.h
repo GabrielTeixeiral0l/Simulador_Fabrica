@@ -1,7 +1,6 @@
 #ifndef SIMULADOR_FABRICA_H
 #define SIMULADOR_FABRICA_H
 
-#include <functional>
 #include <string>
 #include <vector>
 #include "Settings.h"

@@ -2,7 +2,7 @@
 #include <utility>
 
 Engenheiro::Engenheiro(int id, std::string nome) noexcept
-    : id(id), nome(std::move(nome)), maquinaId(-1) {}
+    : id(id), nome(std::move(nome)), maquina(nullptr) {}
 
 int Engenheiro::getId() const noexcept {
     return id;
@@ -12,14 +12,14 @@ const std::string& Engenheiro::getNome() const noexcept {
     return nome;
 }
 
-int Engenheiro::getMaquinaId() const noexcept {
-    return maquinaId;
+Maquina* Engenheiro::getMaquina() const noexcept {
+    return maquina;
 }
 
-void Engenheiro::setMaquinaId(int idMaquina) noexcept {
-    maquinaId = idMaquina;
+void Engenheiro::setMaquina(Maquina* novaMaquina) noexcept {
+    maquina = novaMaquina;
 }
 
 bool Engenheiro::estaLivre() const noexcept {
-    return maquinaId == -1;
+    return maquina == nullptr;
 }

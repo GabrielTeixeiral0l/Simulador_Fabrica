@@ -15,17 +15,6 @@ static const int MARGEM_LATERAL_PAINEL = 2; // 1 borda '|' + 1 espaco interior
 Simulador::Simulador()
     : fabrica(), ecra(), emExecucao(false), ultimaMensagem("Simulacao iniciada") {}
 
-string Simulador::extrairResumoPainel(const string& texto) {
-    string primeiraLinha;
-    for (std::size_t i = 0; i < texto.size(); ++i) {
-        if (texto[i] == '\n') {
-            break;
-        }
-        primeiraLinha += texto[i];
-    }
-    return primeiraLinha;
-}
-
 void Simulador::desenharEcraInicial() {
     const int larguraAviso = 46;
     ecra.setDimensoes(ALTURA_PAINEL, larguraAviso);
@@ -126,7 +115,8 @@ string Simulador::processarLinha(const string& linha) {
 
     string resultado = cmd->executar(fabrica, *this);
     delete cmd;
-    ultimaMensagem = extrairResumoPainel(resultado);
+    const auto posQuebra = resultado.find('\n');
+    ultimaMensagem = (posQuebra == string::npos) ? resultado : resultado.substr(0, posQuebra);
     return resultado;
 }
 

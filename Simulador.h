@@ -18,7 +18,6 @@ class Simulador {
     void desenharGrelha() noexcept;
     void desenharPainel(int colunaPainel);
     void desenharFabrica();
-    static std::string extrairResumoPainel(const std::string& texto);
 
 public:
     Simulador();

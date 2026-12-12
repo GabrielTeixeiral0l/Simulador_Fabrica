@@ -21,7 +21,7 @@ Fabrica::Fabrica(const Fabrica& outro)
       engenheiros(outro.engenheiros),
       proximoIdEngenheiro(outro.proximoIdEngenheiro) {
     for (auto& eng : engenheiros) {
-        eng.setMaquinaId(-1);
+        eng.setMaquina(nullptr);
     }
     try {
         for (int l = 0; l < linhas; ++l) {
@@ -240,10 +240,9 @@ bool Fabrica::venderMaquina(const string& coordenadas) {
         return false;
     }
 
-    const int idMaquina = maquina->getId();
     for (auto& eng : engenheiros) {
-        if (eng.getMaquinaId() == idMaquina) {
-            eng.setMaquinaId(-1);
+        if (eng.getMaquina() == maquina) {
+            eng.setMaquina(nullptr);
         }
     }
 
@@ -475,12 +474,10 @@ Maquina* Fabrica::encontrarMaquinaPorId(int id) noexcept {
 }
 
 void Fabrica::desassociarEngenheiro(Engenheiro& eng) noexcept {
-    if (!eng.estaLivre()) {
-        Maquina* antiga = encontrarMaquinaPorId(eng.getMaquinaId());
-        if (antiga != nullptr) {
-            antiga->removerEngenheiro();
-        }
-        eng.setMaquinaId(-1);
+    Maquina* antiga = eng.getMaquina();
+    if (antiga != nullptr) {
+        antiga->removerEngenheiro();
+        eng.setMaquina(nullptr);
     }
 }
 
@@ -520,7 +517,7 @@ bool Fabrica::atribuirEngenheiro(int idEngenheiro, const string& coordenadas, st
     for (auto& eng : engenheiros) {
         if (eng.getId() == idEngenheiro) {
             desassociarEngenheiro(eng);
-            eng.setMaquinaId(destino->getId());
+            eng.setMaquina(destino);
             destino->adicionarEngenheiro();
             mensagem = "Engenheiro #" + std::to_string(idEngenheiro) + " (" + eng.getNome() +
                        ") atribuido a maquina em '" + coordenadas + "'.";
@@ -602,10 +599,11 @@ string Fabrica::getInfoEngenheiros() const {
     string out;
     for (const auto& eng : engenheiros) {
         out += "    - #" + std::to_string(eng.getId()) + " " + eng.getNome() + ": ";
-        if (eng.estaLivre()) {
+        Maquina* m = eng.getMaquina();
+        if (m == nullptr) {
             out += "livre\n";
         } else {
-            out += "associado a maquina ID " + std::to_string(eng.getMaquinaId()) + "\n";
+            out += "associado a maquina ID " + std::to_string(m->getId()) + "\n";
         }
     }
     return out;
