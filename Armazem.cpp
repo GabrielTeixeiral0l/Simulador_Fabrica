@@ -114,4 +114,4 @@ string Armazem::getInfoEstado() const {
 
     oss << ": proximo=" << itens[0]->getNome();
     return oss.str();
-} // TODO (se der tempo) pensar como fazer uma listagem que apareça item: quantidade, para cada item
+}

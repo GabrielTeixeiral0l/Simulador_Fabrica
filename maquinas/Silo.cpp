@@ -58,3 +58,7 @@ int Silo::getCustoMelhoria() const noexcept {
 void Silo::aplicarMelhoria() noexcept {
     probPerda = std::max(0, probPerda - Settings::silo_melhoria_reducao_prob);
 }
+
+Maquina* Silo::duplicar() const {
+    return new Silo(*this);
+}

@@ -19,9 +19,7 @@ public:
     Oficina& operator=(Oficina outro);
     void swap(Oficina& outro) noexcept;
     ~Oficina() noexcept override;
-
-    Maquina* duplicar() const override { return new Oficina(*this); }
-
+    Maquina* duplicar() const override;
     char getSimbolo() const noexcept override;
     std::string getDescricao() const override;
     bool aceitaItem(Item* item) override;

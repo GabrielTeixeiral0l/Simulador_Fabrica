@@ -14,3 +14,7 @@ bool Solo::podeConstruir() const noexcept {
 bool Solo::isSolo() const noexcept {
     return true;
 }
+
+Terreno* Solo::duplicar() const {
+    return new Solo(*this);
+}

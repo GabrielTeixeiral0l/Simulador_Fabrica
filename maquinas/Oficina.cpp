@@ -113,3 +113,7 @@ void Oficina::aplicarMelhoria() noexcept {
         ++melhorias;
     }
 }
+
+Maquina* Oficina::duplicar() const {
+    return new Oficina(*this);
+}

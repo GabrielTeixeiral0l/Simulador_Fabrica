@@ -7,3 +7,7 @@ char Cratera::getSimboloTerreno() const noexcept {
 std::string Cratera::getDescricao() const {
     return "Cratera";
 }
+
+Terreno* Cratera::duplicar() const {
+    return new Cratera(*this);
+}

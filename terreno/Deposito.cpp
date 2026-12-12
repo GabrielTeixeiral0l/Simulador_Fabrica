@@ -68,3 +68,7 @@ Item* Deposito::extrairItem() {
     }
     return criarItem();
 }
+
+Terreno* Deposito::duplicar() const {
+    return new Deposito(*this);
+}

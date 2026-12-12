@@ -83,3 +83,7 @@ int Lancador::getCustoMelhoria() const noexcept {
 void Lancador::aplicarMelhoria() noexcept {
     probPerda = std::max(0, probPerda - Settings::lancador_melhoria_reducao_prob);
 }
+
+Maquina* Lancador::duplicar() const {
+    return new Lancador(*this);
+}

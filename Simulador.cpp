@@ -1,6 +1,7 @@
 #include "Simulador.h"
 #include "comandos/Comando.h"
 #include <iostream>
+#include <sstream>
 
 using std::string;
 using std::cout;
@@ -10,7 +11,7 @@ static const int MARGEM_ESQ_GRELHA = 3;
 static const int MARGEM_TOPO_GRELHA = 2;
 static const int LARGURA_PAINEL = 30;
 static const int ALTURA_PAINEL = 12;
-static const int MARGEM_LATERAL_PAINEL = 2; // 1 borda '|' + 1 espaco interior
+static const int MARGEM_LATERAL_PAINEL = 2;
 
 Simulador::Simulador()
     : fabrica(), ecra(), emExecucao(false), ultimaMensagem("Simulacao iniciada") {}
@@ -115,8 +116,12 @@ string Simulador::processarLinha(const string& linha) {
 
     string resultado = cmd->executar(fabrica, *this);
     delete cmd;
-    const auto posQuebra = resultado.find('\n');
-    ultimaMensagem = (posQuebra == string::npos) ? resultado : resultado.substr(0, posQuebra);
+
+    std::istringstream iss(resultado);
+    std::string primeiraLinha;
+    std::getline(iss, primeiraLinha);
+    ultimaMensagem = primeiraLinha;
+
     return resultado;
 }
 

@@ -85,3 +85,7 @@ void Refinaria::operar(Fabrica& fabrica, int linha, int coluna) {
         instantesPassados = 0;
     }
 }
+
+Maquina* Refinaria::duplicar() const {
+    return new Refinaria(*this);
+}

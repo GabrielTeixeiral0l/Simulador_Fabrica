@@ -8,7 +8,7 @@ class Maquina;
 class Engenheiro {
     int id;
     std::string nome;
-    Maquina* maquina; // nullptr = livre
+    Maquina* maquina;
 
 public:
     Engenheiro(int id, std::string nome) noexcept;

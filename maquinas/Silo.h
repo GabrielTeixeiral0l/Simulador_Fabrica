@@ -11,9 +11,7 @@ class Silo : public Maquina {
 public:
     explicit Silo(Orientacao orientacao = Orientacao::Este) noexcept;
     ~Silo() noexcept override;
-
-    Maquina* duplicar() const override { return new Silo(*this); }
-
+    Maquina* duplicar() const override;
     char getSimbolo() const noexcept override;
     std::string getDescricao() const override;
     bool aceitaItem(Item* item) override;

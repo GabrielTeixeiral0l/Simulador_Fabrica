@@ -16,9 +16,7 @@ public:
     Refinaria& operator=(Refinaria outro);
     void swap(Refinaria& outro) noexcept;
     ~Refinaria() noexcept override;
-
-    Maquina* duplicar() const override { return new Refinaria(*this); }
-
+    Maquina* duplicar() const override;
     char getSimbolo() const noexcept override;
     std::string getDescricao() const override;
     bool aceitaItem(Item* item) override;

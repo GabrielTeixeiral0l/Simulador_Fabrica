@@ -9,9 +9,7 @@ class Solo : public Terreno {
 public:
     Solo() noexcept = default;
     ~Solo() noexcept override = default;
-
-    Terreno* duplicar() const override { return new Solo(*this); }
-
+    Terreno* duplicar() const override;
     std::string getDescricao() const override;
     bool podeConstruir() const noexcept override;
     bool isSolo() const noexcept override;

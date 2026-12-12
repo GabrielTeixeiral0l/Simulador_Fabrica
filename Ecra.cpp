@@ -130,7 +130,7 @@ void Ecra::mostrar() const {
     cout << saida;
 }
 
-void Ecra::setDimensoes(int numLinhas, int numColunas) noexcept { // Forma de redefinir o tamanho do ecra
+void Ecra::setDimensoes(int numLinhas, int numColunas) noexcept {
     if (numLinhas >= 1 && numLinhas <= Settings::ecra_max_linhas) {
         linhas = numLinhas;
     }

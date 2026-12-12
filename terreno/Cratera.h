@@ -9,9 +9,7 @@ class Cratera : public Terreno {
 public:
     Cratera() noexcept = default;
     ~Cratera() noexcept override = default;
-
-    Terreno* duplicar() const override { return new Cratera(*this); }
-
+    Terreno* duplicar() const override;
     std::string getDescricao() const override;
 };
 
