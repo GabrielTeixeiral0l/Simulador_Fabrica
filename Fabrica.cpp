@@ -116,7 +116,7 @@ bool Fabrica::parseCoordenadas(const string& coordenadas, int& linha, int& colun
     return true;
 }
 
-Terreno* Fabrica::obterTerrenoPorCoord(const string& coordenadas) noexcept {
+Terreno* Fabrica::obterTerrenoPorCoordenadas(const string& coordenadas) noexcept {
     int l, c;
     if (!parseCoordenadas(coordenadas, l, c) || !estaDentroDosLimites(l, c)) {
         return nullptr;
@@ -209,7 +209,7 @@ bool Fabrica::carregarFicheiro(const string& nomeFicheiro) {
 }
 
 bool Fabrica::comprarMaquina(const string& tipoMaquina, const string& coordenadas, char orientacao) {
-    Terreno* terreno = obterTerrenoPorCoord(coordenadas);
+    Terreno* terreno = obterTerrenoPorCoordenadas(coordenadas);
     if (terreno == nullptr || !terreno->podeConstruir()) {
         return false;
     }
@@ -230,7 +230,7 @@ bool Fabrica::comprarMaquina(const string& tipoMaquina, const string& coordenada
 }
 
 bool Fabrica::venderMaquina(const string& coordenadas) {
-    Terreno* terreno = obterTerrenoPorCoord(coordenadas);
+    Terreno* terreno = obterTerrenoPorCoordenadas(coordenadas);
     if (terreno == nullptr) {
         return false;
     }
@@ -256,7 +256,7 @@ bool Fabrica::rodarMaquina(const string& coordenadas, char orientacao) {
         return false;
     }
 
-    Terreno* terreno = obterTerrenoPorCoord(coordenadas);
+    Terreno* terreno = obterTerrenoPorCoordenadas(coordenadas);
     Maquina* maquina = (terreno != nullptr) ? terreno->getMaquina() : nullptr;
     if (maquina == nullptr) {
         return false;
@@ -507,7 +507,7 @@ bool Fabrica::contratarEngenheiro(const string& nome, int& idCriado) {
 }
 
 bool Fabrica::atribuirEngenheiro(int idEngenheiro, const string& coordenadas, string& mensagem) {
-    Terreno* terreno = obterTerrenoPorCoord(coordenadas);
+    Terreno* terreno = obterTerrenoPorCoordenadas(coordenadas);
     Maquina* destino = (terreno != nullptr) ? terreno->getMaquina() : nullptr;
     if (destino == nullptr) {
         mensagem = "Posicao invalida ou sem maquina em '" + coordenadas + "'.";
@@ -541,7 +541,7 @@ bool Fabrica::despedirEngenheiro(int idEngenheiro) {
 }
 
 bool Fabrica::melhorarMaquina(const string& coordenadas, string& mensagem) {
-    Terreno* terreno = obterTerrenoPorCoord(coordenadas);
+    Terreno* terreno = obterTerrenoPorCoordenadas(coordenadas);
     Maquina* maquina = (terreno != nullptr) ? terreno->getMaquina() : nullptr;
     if (maquina == nullptr) {
         mensagem = "Posicao invalida ou sem maquina em '" + coordenadas + "'.";

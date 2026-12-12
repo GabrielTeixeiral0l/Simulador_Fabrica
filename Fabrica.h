@@ -38,7 +38,7 @@ class Fabrica {
     void criarCrateras(int numeroCrateras);
     void criarDepositos(int numeroDepositos, const std::string& nome, char simbolo);
     static bool parseCoordenadas(const std::string& coordenadas, int& linha, int& coluna) noexcept;
-    Terreno* obterTerrenoPorCoord(const std::string& coordenadas) noexcept;
+    Terreno* obterTerrenoPorCoordenadas(const std::string& coordenadas) noexcept;
 
 public:
     Fabrica() noexcept;
