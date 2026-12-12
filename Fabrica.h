@@ -27,7 +27,6 @@ class Fabrica {
     int enviadosKitHabitat = 0;
     std::string resumoUltimoInstante = "Nenhum instante executado";
 
-    Maquina* encontrarMaquinaPorId(int id) noexcept;
     void desassociarEngenheiro(Engenheiro& eng) noexcept;
     void verificarFalenciaEngenheiros() noexcept;
 

@@ -456,23 +456,6 @@ string Fabrica::getInfoMaquinas() const {
     return resultado.empty() ? "Nenhuma maquina na fabrica" : resultado;
 }
 
-Maquina* Fabrica::encontrarMaquinaPorId(int id) noexcept {
-    if (id < 0) {
-        return nullptr;
-    }
-    for (int l = 0; l < linhas; ++l) {
-        for (int c = 0; c < colunas; ++c) {
-            if (grelha[l][c] != nullptr) {
-                Maquina* m = grelha[l][c]->getMaquina();
-                if (m != nullptr && m->getId() == id) {
-                    return m;
-                }
-            }
-        }
-    }
-    return nullptr;
-}
-
 void Fabrica::desassociarEngenheiro(Engenheiro& eng) noexcept {
     Maquina* antiga = eng.getMaquina();
     if (antiga != nullptr) {
